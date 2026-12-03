@@ -83,14 +83,14 @@
 <h1>DryveLyve Terms of Service</h1>
 <div class="meta">
     <strong>Effective Date:</strong> May 24, 2026<br>
-    <strong>Last Updated:</strong> November 29, 2026
+    <strong>Last Updated:</strong> December 3, 2026
 </div>
 
 <h2>Agreement to Terms</h2>
 <p>By downloading, installing, and using the DryveLyve mobile application ("App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the App.</p>
 
 <h2>Description of Service</h2>
-<p>DryveLyve is a mobile application that helps gig drivers and self-employed users track vehicle mileage, calculate trip distances, manage vehicle expenses, capture receipt images, and generate reports for tax and business purposes. The App stores trip and expense data locally on your device. Cloud services (Firebase Authentication and Cloud Firestore) are used for account management, subscription verification, and restore keys. The App is available in the United States and Canada on a subscription basis after a free trial.</p>
+<p>DryveLyve is a mobile application that helps gig drivers and self-employed users track vehicle mileage, calculate trip distances, manage vehicle expenses, capture receipt images, and generate reports for tax and business purposes. The App stores trip and expense data locally on your device. Cloud services (Firebase Authentication, Cloud Firestore, Cloud Functions, and Firebase Cloud Messaging) are used for account management, subscription verification, restore keys, and subscription change messages. The App is available in the United States and Canada. Automatic trip tracking requires a subscription, and eligible first-time subscribers can get a free trial; all other features are free.</p>
 
 <h2>Eligibility</h2>
 <p>You must be at least 18 years old to use and subscribe to the App. By using the App, you represent that you meet this requirement.</p>
@@ -129,9 +129,9 @@
 
 <h3>Free Trial</h3>
 <ul>
-    <li><strong>30-Day Trial:</strong> New subscribers receive a 30-day free trial managed by Google Play.</li>
+    <li><strong>Eligibility:</strong> Eligible first-time subscribers (Google accounts that have never had a DryveLyve subscription) can get a free trial managed by Google Play. Google Play shows its length before you confirm.</li>
     <li><strong>One Trial Per Google Account:</strong> Enforced by Google Play.</li>
-    <li><strong>Full Access:</strong> Complete access to all features during the trial.</li>
+    <li><strong>During the Trial:</strong> Automatic trip tracking is included during the trial.</li>
     <li><strong>Cancellation:</strong> Cancel anytime in Google Play subscriptions to avoid being charged.</li>
 </ul>
 
@@ -154,11 +154,11 @@
 
 <h3>After Trial or Subscription Expires</h3>
 <ul>
-    <li><strong>App Lockout:</strong> New trip tracking and expense recording are blocked.</li>
+    <li><strong>Trip Tracking Stops:</strong> Automatic trip tracking turns off. A trip that is running or waiting to be saved can still be saved.</li>
+    <li><strong>Everything Else Stays Free:</strong> You can keep viewing and editing your trips, recording expenses, scanning receipts, and printing or exporting reports as PDF or CSV.</li>
     <li><strong>Data Access:</strong> All existing local data remains on your device.</li>
-    <li><strong>Export Capability:</strong> You can view and export reports of your accumulated data as PDF or CSV using View Your Data on the Subscription screen.</li>
     <li><strong>No Data Loss:</strong> Your historical trip and expense data is never deleted by DryveLyve.</li>
-    <li><strong>Reactivation:</strong> Purchasing a subscription immediately restores full functionality.</li>
+    <li><strong>Reactivation:</strong> Purchasing a subscription turns automatic trip tracking back on.</li>
 </ul>
 
 <h3>Cancellation</h3>
@@ -315,7 +315,7 @@
 <ul>
     <li><strong>Google Play Store:</strong> Governed by Google's Terms of Service.</li>
     <li><strong>Google Play Billing:</strong> Subject to Google Play's payment terms.</li>
-    <li><strong>Firebase (Authentication, Firestore, Cloud Functions, App Check):</strong> Subject to Google's Firebase Terms of Service.</li>
+    <li><strong>Firebase (Authentication, Firestore, Cloud Functions, Cloud Messaging, App Check):</strong> Subject to Google's Firebase Terms of Service.</li>
     <li><strong>Google ML Kit:</strong> Subject to Google's ML Kit Terms of Service.</li>
     <li><strong>Street Address Lookup (optional, off by default):</strong> When you turn on street addresses, the GPS coordinates of your trips and delivery photos are sent to the address service built into your phone (provided by Google on most Android phones) to look up street addresses. Subject to that provider's terms.</li>
     <li><strong>No Liability:</strong> DryveLyve is not responsible for third-party service failures.</li>
