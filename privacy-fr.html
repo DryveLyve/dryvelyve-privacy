@@ -82,12 +82,12 @@
 <h1>Politique de confidentialité de DryveLyve</h1>
 <div class="meta">
     <strong>Date d'entrée en vigueur :</strong> 24 mai 2026<br>
-    <strong>Dernière mise à jour :</strong> 9 décembre 2026
+    <strong>Dernière mise à jour :</strong> 16 décembre 2026
 </div>
 <p class="meta"><a href="./" lang="en" hreflang="en">English version</a></p>
 
 <h2>Introduction</h2>
-<p>DryveLyve est une application de suivi du kilométrage destinée aux chauffeurs de l'économie à la demande. Elle utilise le GPS, les capteurs de mouvement et les services Google Play pour détecter et enregistrer automatiquement les trajets en voiture, à des fins fiscales et de suivi des dépenses d'entreprise.</p>
+<p>DryveLyve est une application de suivi du kilométrage destinée aux chauffeurs de l'économie à la demande. Elle utilise le GPS, les capteurs de mouvement et les services Google Play pour détecter et enregistrer les trajets en voiture — automatiquement, ou à partir du moment où vous touchez DÉPART — à des fins fiscales et de suivi des dépenses d'entreprise.</p>
 
 <div class="intro-callout">
     <p><strong>Votre contenu reste d'abord sur votre appareil :</strong> Toutes les données de trajet, l'historique de localisation, les dossiers de dépenses, les fiches de véhicule, les photos de reçus et les rapports sont conservés uniquement sur votre appareil et ne le quittent jamais, à l'exception des coordonnées GPS de vos trajets, transmises pour obtenir les adresses civiques si vous activez cette option (section 8).</p>
@@ -106,7 +106,7 @@
     <li>Photos de reçus</li>
     <li>Revenus, rendement par plateforme et catégories personnalisées</li>
 </ul>
-<p>Les coordonnées GPS et les données de mouvement sont traitées en continu sur votre appareil pour détecter automatiquement le début et la fin des trajets. Entre les trajets, la localisation en arrière-plan est interrogée moins souvent pour économiser la pile. Ces données sont conservées dans une base de données SQLite privée, dans le répertoire privé de l'application. Elles ne sont jamais transmises à DryveLyve ni à un tiers, et ne sont jamais utilisées à des fins publicitaires, de profilage, d'analyse ou à toute autre fin sans lien avec le suivi du kilométrage. La seule exception concerne les adresses civiques facultatives (section 8).</p>
+<p>Lorsque la détection automatique des trajets est activée, les coordonnées GPS et les données de mouvement sont traitées sur votre appareil pour détecter le début et la fin des trajets, et entre les trajets, la localisation en arrière-plan est interrogée moins souvent pour économiser la pile. En mode manuel, la localisation est recueillie seulement à partir du moment où vous touchez DÉPART jusqu'à ce que vous enregistriez ou abandonniez le trajet. Lorsque la détection des trajets est désactivée, aucune localisation n'est recueillie. Ces données sont conservées dans une base de données SQLite privée, dans le répertoire privé de l'application. Elles ne sont jamais transmises à DryveLyve ni à un tiers, et ne sont jamais utilisées à des fins publicitaires, de profilage, d'analyse ou à toute autre fin sans lien avec le suivi du kilométrage. La seule exception concerne les adresses civiques facultatives (section 8).</p>
 
 <h3>2. Données de compte (conservées dans Firebase Authentication)</h3>
 <ul>
@@ -160,7 +160,7 @@
 <p>Ces renseignements ne sont transmis que si vous choisissez expressément d'envoyer un rapport de plantage ou des commentaires au moyen de l'application de courriel de votre appareil. Les rapports de plantage ne contiennent aucune coordonnée GPS, aucun historique de trajets, aucun montant de dépense ni aucune photo. Comme ils sont envoyés par courriel, nous recevons l'adresse courriel à partir de laquelle vous les envoyez.</p>
 
 <h3>8. Adresses civiques facultatives (transmises à Google seulement si vous les activez)</h3>
-<p>Les adresses civiques sont désactivées, sauf si vous les activez lors de la configuration ou dans Paramètres → Confidentialité. Lorsqu'elles sont activées, les coordonnées GPS de vos trajets (les points sur la carte, latitude et longitude, où ils commencent, s'arrêtent et se terminent, et où les photos de livraison sont prises) sont transmises au service d'adresses intégré à votre téléphone (fourni par Google sur la plupart des téléphones Android), afin de trouver les adresses civiques. Google renvoie l'adresse et DryveLyve la conserve uniquement sur votre appareil. Aucune heure, aucune distance, aucun revenu ni aucun autre détail des trajets n'est transmis avec les coordonnées.</p>
+<p>Les adresses civiques sont désactivées, sauf si vous les activez dans Paramètres → Confidentialité. Lorsqu'elles sont activées, les coordonnées GPS de vos trajets (les points sur la carte, latitude et longitude, où ils commencent, s'arrêtent et se terminent, et où les photos de livraison sont prises) sont transmises au service d'adresses intégré à votre téléphone (fourni par Google sur la plupart des téléphones Android), afin de trouver les adresses civiques. Google renvoie l'adresse et DryveLyve la conserve uniquement sur votre appareil. Aucune heure, aucune distance, aucun revenu ni aucun autre détail des trajets n'est transmis avec les coordonnées.</p>
 <p>Lorsque les adresses civiques sont désactivées, aucune coordonnée GPS ne quitte votre appareil. Les nouveaux trajets, arrêts et photos de livraison sont enregistrés avec leurs coordonnées GPS seulement, et les photos de livraison portent la date, l'heure et les coordonnées GPS. La désactivation des adresses civiques ne supprime jamais les adresses déjà enregistrées, et les adresses déjà inscrites sur les photos de livraison font partie de l'image. Lorsque vous activez les adresses civiques, les nouveaux trajets et les nouvelles photos reçoivent une adresse civique. Pour les trajets et les photos enregistrés auparavant, ou restaurés à partir d'une sauvegarde, la recherche d'adresse n'a lieu que si vous le choisissez au moment de l'activation.</p>
 
 <h2>Renseignements que nous ne recueillons PAS</h2>
@@ -195,24 +195,25 @@
 <h2>Explication des autorisations de l'appareil</h2>
 <p>L'application utilise les autorisations suivantes :</p>
 
-<h3>Autorisations de localisation (obligatoires)</h3>
+<h3>Autorisations de localisation (demandées lorsque vous activez la détection des trajets)</h3>
 <ul>
-    <li><strong>Localisation précise (GPS) :</strong> Nécessaire pour détecter les points de départ et d'arrêt des trajets et enregistrer leurs points de passage afin de calculer le kilométrage</li>
-    <li><strong>Localisation en arrière-plan :</strong> Nécessaire à la détection automatique des trajets pendant que l'application fonctionne en arrière-plan</li>
+    <li><strong>Localisation précise (GPS) :</strong> Enregistre vos trajets : points de départ et d'arrêt et points de passage pour le calcul du kilométrage</li>
+    <li><strong>Localisation en arrière-plan :</strong> Nécessaire seulement pour les trajets automatiques (« Toujours autoriser »)</li>
     <li><strong>Traitement local :</strong> Toutes les données de localisation sont traitées et conservées localement sur votre appareil et ne sont jamais transmises à l'extérieur, à l'exception des coordonnées GPS transmises pour les adresses civiques facultatives (section 8)</li>
 </ul>
 
-<h3>Reconnaissance de l'activité (obligatoire)</h3>
+<h3>Reconnaissance de l'activité (demandée lorsque vous activez la détection des trajets)</h3>
 <ul>
     <li><strong>Objet :</strong> Détecte si vous êtes immobile, à pied ou au volant</li>
+    <li><strong>Nécessaire pour :</strong> Les deux modes de détection des trajets</li>
     <li><strong>Utilisation :</strong> Évite les fausses détections de trajets et améliore la précision; repère aussi les moments où vous vous éloignez à pied de votre véhicule pendant un trajet, afin que les arrêts que vous n'avez pas indiqués puissent être affichés au moment de l'enregistrement</li>
     <li><strong>Sur l'appareil seulement :</strong> Les données d'activité sont traitées sur l'appareil et ne sont jamais transmises</li>
 </ul>
 
-<h3>Notifications (obligatoires)</h3>
+<h3>Notifications (facultatives)</h3>
 <ul>
     <li><strong>Objet :</strong> Notification permanente pendant le suivi des trajets et alertes sur l'état de l'abonnement</li>
-    <li><strong>Utilisation :</strong> Exigées par Android pour les services de localisation en arrière-plan</li>
+    <li><strong>Utilisation :</strong> Affichent votre trajet en cours et les alertes. Vous pouvez les désactiver; les trajets sont quand même enregistrés.</li>
 </ul>
 
 <h3>Appareil photo (facultatif)</h3>
@@ -384,7 +385,7 @@
 <h2>Votre consentement</h2>
 <p>En utilisant DryveLyve, vous consentez à ce qui suit :</p>
 <ul>
-    <li>Le traitement local des données GPS et de mouvement pour la détection automatique des trajets</li>
+    <li>Le traitement local des données GPS et de mouvement pour la détection des trajets</li>
     <li>La création d'un compte Firebase Authentication au moyen de votre adresse courriel et de votre mot de passe</li>
     <li>La vérification de l'intégrité de l'installation de l'application au moyen de Google Play Integrity</li>
     <li>La vérification de l'abonnement au moyen de Google Play Billing</li>
