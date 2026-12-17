@@ -82,12 +82,12 @@
 <h1>DryveLyve Privacy Policy</h1>
 <div class="meta">
     <strong>Effective Date:</strong> May 24, 2026<br>
-    <strong>Last Updated:</strong> December 9, 2026
+    <strong>Last Updated:</strong> December 16, 2026
 </div>
 <p class="meta"><a href="privacy-fr.html" lang="fr-CA" hreflang="fr-CA">Version française</a></p>
 
 <h2>Introduction</h2>
-<p>DryveLyve is a mileage tracking app for gig drivers. It uses GPS, motion sensors, and Google Play services to automatically detect and record driving trips for tax and business expense purposes.</p>
+<p>DryveLyve is a mileage tracking app for gig drivers. It uses GPS, motion sensors, and Google Play services to detect and record driving trips — automatically, or from when you tap START — for tax and business expense purposes.</p>
 
 <div class="intro-callout">
     <p><strong>Local-First for Your Content:</strong> All trip data, location history, expense records, vehicle records, receipt photos, and reports are stored only on your device and never leave it, except the GPS coordinates of your trips, sent for street addresses if you turn that option on (section 8).</p>
@@ -106,7 +106,7 @@
     <li>Receipt photos</li>
     <li>Earnings, platform performance, and custom categories</li>
 </ul>
-<p>GPS coordinates and motion data are continuously processed on your device to automatically detect when trips start and end. Background location polling runs at a reduced interval between trips to conserve battery. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8).</p>
+<p>With Automatic trip detection on, GPS coordinates and motion data are processed on your device to detect when trips start and end, and background location polling runs at a reduced interval between trips to conserve battery. In Manual mode, location is collected only from when you tap START until you save or discard the trip. With trip detection off, no location is collected. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8).</p>
 
 <h3>2. Account Data (Stored on Firebase Authentication)</h3>
 <ul>
@@ -160,7 +160,7 @@
 <p>This information is sent only if you explicitly choose to submit a crash report or feedback via your device's email app. Crash reports contain no GPS coordinates, trip history, expense amounts or photos. Because they are sent by email, we receive the email address you send them from.</p>
 
 <h3>8. Optional Street Addresses (Sent to Google Only If You Turn Them On)</h3>
-<p>Street addresses are off unless you turn them on, during setup or in Settings → Privacy. When they are on, the GPS coordinates of your trips (the map points, latitude and longitude, where they start, stop and end, and where delivery photos are taken) are sent to the address service built into your phone (provided by Google on most Android phones), to look up street addresses. Google returns the address and DryveLyve stores it only on your device. No trip times, distances, earnings or other details are sent with the coordinates.</p>
+<p>Street addresses are off unless you turn them on in Settings → Privacy. When they are on, the GPS coordinates of your trips (the map points, latitude and longitude, where they start, stop and end, and where delivery photos are taken) are sent to the address service built into your phone (provided by Google on most Android phones), to look up street addresses. Google returns the address and DryveLyve stores it only on your device. No trip times, distances, earnings or other details are sent with the coordinates.</p>
 <p>With street addresses off, no GPS coordinates leave your device. New trips, stops and delivery photos are saved with their GPS coordinates only, and delivery photos are printed with the date, time and GPS coordinates. Turning street addresses off never removes addresses already saved, and addresses already printed on delivery photos are part of the image. When you turn street addresses on, new trips and photos get street addresses. Trips and photos saved earlier, or restored from a backup, are looked up only if you choose that when turning them on.</p>
 
 <h2>What We Do NOT Collect</h2>
@@ -195,24 +195,25 @@
 <h2>Device Permissions Explained</h2>
 <p>The following permissions are used by the app:</p>
 
-<h3>Location Permissions (Required)</h3>
+<h3>Location Permissions (Asked When You Turn On Trip Detection)</h3>
 <ul>
-    <li><strong>Precise Location (GPS):</strong> Required to detect trip start and stop points and record trip waypoints for mileage calculation</li>
-    <li><strong>Background Location:</strong> Required for automatic trip detection while the app runs in the background</li>
+    <li><strong>Precise Location (GPS):</strong> Records your trips: trip start and stop points and waypoints for mileage calculation</li>
+    <li><strong>Background Location:</strong> Needed only for Automatic trips ("Allow all the time")</li>
     <li><strong>Local Processing:</strong> All location data is processed and stored locally on your device and is never transmitted externally, except GPS coordinates sent for optional street addresses (section 8)</li>
 </ul>
 
-<h3>Activity Recognition (Required)</h3>
+<h3>Activity Recognition (Asked When You Turn On Trip Detection)</h3>
 <ul>
     <li><strong>Purpose:</strong> Detects whether you are stationary, walking, or driving</li>
+    <li><strong>Needed for:</strong> Either trip detection mode</li>
     <li><strong>Usage:</strong> Prevents false trip detection and improves accuracy, and notices when you walk away from your vehicle during a trip so stops you did not mark can be listed when you save</li>
     <li><strong>Local Only:</strong> Activity data is processed on-device and never transmitted</li>
 </ul>
 
-<h3>Notifications (Required)</h3>
+<h3>Notifications (Optional)</h3>
 <ul>
     <li><strong>Purpose:</strong> Persistent notification during trip tracking and alerts for subscription status</li>
-    <li><strong>Usage:</strong> Required by Android for background location services</li>
+    <li><strong>Usage:</strong> Shows your trip in progress and alerts. You can turn them off; trips still record.</li>
 </ul>
 
 <h3>Camera (Optional)</h3>
@@ -384,7 +385,7 @@
 <h2>Your Consent</h2>
 <p>By using DryveLyve, you consent to:</p>
 <ul>
-    <li>Local processing of GPS and motion data for automatic trip detection</li>
+    <li>Local processing of GPS and motion data for trip detection</li>
     <li>Creation of a Firebase Authentication account using your email and password</li>
     <li>Verification of app installation integrity via Google Play Integrity</li>
     <li>Subscription verification through Google Play Billing</li>
