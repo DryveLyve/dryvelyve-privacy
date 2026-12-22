@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DryveLyve Terms of Service</title>
+<title>DryveLyve Privacy Policy</title>
 <style>
     :root {
         --bg: #ffffff;
@@ -53,13 +53,12 @@
         padding-left: 12px;
         margin-bottom: 24px;
     }
-    .legal-emphasis {
-        background-color: rgba(76, 175, 80, 0.05);
-        border-left: 3px solid var(--accent);
-        padding: 12px 16px;
+    .intro-callout {
+        background-color: rgba(76, 175, 80, 0.08);
+        border-left: 4px solid var(--accent);
+        padding: 16px;
         margin: 16px 0;
         border-radius: 4px;
-        text-transform: none;
     }
     hr {
         border: none;
@@ -80,273 +79,339 @@
 <body>
 <div class="container">
 
-<h1>DryveLyve Terms of Service</h1>
+<h1>DryveLyve Privacy Policy</h1>
 <div class="meta">
     <strong>Effective Date:</strong> May 24, 2026<br>
-    <strong>Last Updated:</strong> December 18, 2026
+    <strong>Last Updated:</strong> December 21, 2026
 </div>
-<p><a href="terms-fr.html" lang="fr-CA">Version française</a></p>
+<p class="meta"><a href="privacy-fr.html" lang="fr-CA" hreflang="fr-CA">Version française</a></p>
 
-<h2>Agreement to Terms</h2>
-<p>By downloading, installing, or using the DryveLyve mobile application ("App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the App.</p>
+<h2>Introduction</h2>
+<p>DryveLyve is a mileage tracking app for gig drivers. It uses GPS, motion sensors, and Google Play services to detect and record driving trips — automatically, or from when you tap START — for tax and business expense purposes.</p>
 
-<h2>Description of Service</h2>
-<p>DryveLyve is a mobile application that helps gig drivers and self-employed users track vehicle mileage, calculate trip distances, manage vehicle expenses, capture receipt images, and generate reports for tax and business purposes. The App stores trip and expense data locally on your device. Cloud services (Firebase Authentication, Cloud Firestore, Cloud Functions, and Firebase Cloud Messaging) are used for account management, subscription verification, restore keys, and subscription change messages. The App is available in the United States and Canada. Trip tracking (Manual and Automatic) requires a subscription, and eligible first-time subscribers can get a free trial; all other features are free.</p>
-
-<h2>Eligibility</h2>
-<p>You must be at least 18 years old to use and subscribe to the App. By using the App, you represent that you meet this requirement.</p>
-
-<h2>Account Registration</h2>
-<p>An account is needed only to subscribe to trip tracking. All other features work without one. To register:</p>
-<ul>
-    <li>You must provide a valid email address that you have access to.</li>
-    <li>You must create a password.</li>
-    <li>You will receive a verification email and must click the link to activate your account.</li>
-    <li>Account creation and management is handled by Google's Firebase Authentication service. Account data is governed by the DryveLyve Privacy Policy.</li>
-</ul>
-<p>You are responsible for:</p>
-<ul>
-    <li>Maintaining the confidentiality of your password.</li>
-    <li>All activities that occur under your account.</li>
-    <li>Notifying DryveLyve immediately of any unauthorized use.</li>
-</ul>
-<p>You may not:</p>
-<ul>
-    <li>Create multiple accounts to abuse trial periods or developer codes.</li>
-    <li>Share your account credentials with others.</li>
-    <li>Use false or misleading information to register.</li>
-    <li>Use disposable or temporary email addresses.</li>
-</ul>
-<p>DryveLyve reserves the right to terminate accounts that violate these terms.</p>
-<p><strong>Account Deletion:</strong> You may delete your account at any time:</p>
-<ul>
-    <li>In the App: Account screen → Delete Account</li>
-    <li>Online: <a href="https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html">https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html</a></li>
-</ul>
-<p>Account deletion removes your Firebase Authentication account, your subscription record, and your restore keys. Deleting in the App also erases everything the App stores on your device; backups you saved to a folder of your choice are kept. A deletion request made online removes cloud data only; uninstall the App to remove data on your device. A one-way hash of your Google Play purchase token is retained to prevent the same purchase being claimed by another account.</p>
-<p><strong>Deleting your account does not cancel your Google Play subscription.</strong> Cancel it in the Google Play Store first.</p>
-
-<h2>Subscription Terms</h2>
-
-<h3>Free Trial</h3>
-<ul>
-    <li><strong>Eligibility:</strong> Eligible first-time subscribers (Google accounts that have never had a DryveLyve subscription) can get a free trial managed by Google Play. Google Play shows its length before you confirm.</li>
-    <li><strong>One Trial Per Google Account:</strong> Enforced by Google Play.</li>
-    <li><strong>During the Trial:</strong> Trip tracking (Manual and Automatic) is included during the trial.</li>
-    <li><strong>Cancellation:</strong> Cancel anytime in Google Play subscriptions to avoid being charged.</li>
-</ul>
-
-<h3>Pricing</h3>
-<ul>
-    <li><strong>Subscription Tiers:</strong> DryveLyve offers monthly and yearly subscription options.</li>
-    <li><strong>Current Pricing:</strong> Prices are displayed in the App and on Google Play Store.</li>
-    <li><strong>Payment Processing:</strong> All payments are processed through Google Play Store.</li>
-    <li><strong>Regional Pricing:</strong> Prices may vary by region in your local currency.</li>
-    <li><strong>Price Changes:</strong> DryveLyve may modify pricing with notice to subscribers. Updated prices will be reflected in Google Play.</li>
-</ul>
-
-<h3>Auto-Renewal</h3>
-<ul>
-    <li><strong>Renewal:</strong> Subscriptions automatically renew unless canceled.</li>
-    <li><strong>Billing Cycle:</strong> You will be charged monthly or annually based on your selected plan.</li>
-    <li><strong>Notification:</strong> Google Play Store notifies you before charging.</li>
-    <li><strong>Acceptance:</strong> Continuing your subscription after price changes constitutes acceptance.</li>
-</ul>
-
-<h3>After Trial or Subscription Expires</h3>
-<ul>
-    <li><strong>Trip Tracking Stops:</strong> Trip tracking (Manual and Automatic) turns off. A trip that is running or waiting to be saved can still be saved.</li>
-    <li><strong>Everything Else Stays Free:</strong> You can keep viewing and editing your trips, recording expenses, scanning receipts, and printing or exporting reports as PDF or CSV.</li>
-    <li><strong>Data Access:</strong> All existing local data remains on your device.</li>
-    <li><strong>No Data Loss:</strong> Your historical trip and expense data is never deleted by DryveLyve.</li>
-    <li><strong>Reactivation:</strong> Purchasing a subscription turns trip tracking back on.</li>
-</ul>
-
-<h3>Cancellation</h3>
-<ul>
-    <li><strong>Cancel Anytime:</strong> Cancel your subscription through Google Play Store at any time.</li>
-    <li><strong>Process:</strong> Google Play Store app → your profile picture → Payments &amp; subscriptions → Subscriptions → DryveLyve → Cancel subscription.</li>
-    <li><strong>During Trial:</strong> Cancel before the trial period ends to avoid being charged.</li>
-    <li><strong>Active Subscription:</strong> Cancellation takes effect at the end of your current billing period.</li>
-    <li><strong>Continued Access:</strong> You retain full access until your paid period expires.</li>
-    <li><strong>Data Retention:</strong> All local data remains on your device for viewing and exporting.</li>
-</ul>
-
-<h3>Refunds</h3>
-<ul>
-    <li><strong>No Refunds:</strong> Subscription fees are non-refundable once charged, except where required by law or allowed under Google Play's refund policies.</li>
-    <li><strong>Trial Protection:</strong> Cancel during your free trial to avoid any charges.</li>
-    <li><strong>Service Discontinuation:</strong> If DryveLyve discontinues the App, active subscribers will retain access until the end of their paid subscription period.</li>
-</ul>
-
-<h3>Developer and Tester Codes</h3>
-<p>DryveLyve may issue developer codes for limited comp access, and tester reward codes to thank people who helped test the App. These codes are personal to the recipient, require a DryveLyve account, are non-transferable, and may be revoked at any time. Sharing, selling, or distributing these codes is prohibited and grounds for termination.</p>
-
-<h2>License Grant</h2>
-<p>DryveLyve grants you a limited, non-exclusive, non-transferable, revocable license to use the App for personal or business mileage tracking purposes. This license is subject to your compliance with these Terms.</p>
-
-<h2>Restrictions</h2>
-<p>You agree NOT to:</p>
-<ul>
-    <li>Reverse engineer, decompile, or disassemble the App.</li>
-    <li>Remove copyright or proprietary notices.</li>
-    <li>Use the App for unlawful purposes.</li>
-    <li>Attempt to gain unauthorized access to the App's code or systems.</li>
-    <li>Interfere with or disrupt the App's functionality.</li>
-    <li>Share your subscription, account credentials, or developer codes with others.</li>
-    <li>Create multiple accounts to abuse trial periods or developer codes.</li>
-    <li>Use false, misleading, or disposable email addresses for registration.</li>
-</ul>
-
-<h2>Your Responsibilities</h2>
-<ul>
-    <li><strong>Data Accuracy:</strong> You are responsible for the accuracy of your trip and expense data.</li>
-    <li><strong>Account Security:</strong> You are responsible for maintaining the security of your account credentials and notifying DryveLyve of any unauthorized use.</li>
-    <li><strong>Data Backup:</strong> You must regularly back up your data using Settings → Backup, and keep report exports (PDF or CSV).</li>
-    <li><strong>Device Security:</strong> You are responsible for securing your device.</li>
-    <li><strong>Compliance:</strong> You must comply with applicable tax laws and regulations in your jurisdiction.</li>
-    <li><strong>Subscription Payment:</strong> You are responsible for maintaining valid payment methods with Google Play.</li>
-</ul>
-
-<h2>Disclaimer of Warranties</h2>
-<div class="legal-emphasis">
-<p>THE APP IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND:</p>
-<ul>
-    <li>DRYVELYVE DOES NOT GUARANTEE UNINTERRUPTED OR ERROR-FREE OPERATION.</li>
-    <li>DRYVELYVE DOES NOT WARRANT ACCURACY OF GPS, DISTANCE, OR MILEAGE CALCULATIONS.</li>
-    <li>DRYVELYVE DOES NOT GUARANTEE TRIP DETECTION WILL CAPTURE EVERY TRIP.</li>
-    <li>DRYVELYVE IS NOT RESPONSIBLE FOR DEVICE COMPATIBILITY ISSUES.</li>
-    <li>DRYVELYVE IS NOT RESPONSIBLE FOR DATA LOSS DUE TO DEVICE FAILURE OR THIRD-PARTY SERVICE INTERRUPTIONS.</li>
-    <li>SOME JURISDICTIONS DO NOT ALLOW DISCLAIMERS, SO SOME OF THESE EXCLUSIONS MAY NOT APPLY TO YOU.</li>
-</ul>
+<div class="intro-callout">
+    <p><strong>Local-First for Your Content:</strong> All trip data, location history, expense records, vehicle records, receipt photos, and reports are stored only on your device and never leave it, except the GPS coordinates of your trips, sent for street addresses if you turn that option on (section 8).</p>
+    <p><strong>Cloud Services for Your Account:</strong> Starting with version 10, DryveLyve uses Google's Firebase services to manage your account and verify subscription eligibility. What is stored in the cloud is limited to your account and subscription: your email address, your subscription status with its Google Play purchase record, a restore key used to sign you back in on a new phone, and a Firebase installation ID for each phone you are signed in on, used only to tell that phone when your subscription changes. Your trip data, expenses, receipts, and earnings are never stored in the cloud.</p>
 </div>
 
-<h2>Limitation of Liability</h2>
-<div class="legal-emphasis">
-<p>TO THE MAXIMUM EXTENT PERMITTED BY LAW:</p>
+<h2>What We Collect</h2>
+
+<h3>1. Trip and Vehicle Data (Stored Locally Only)</h3>
 <ul>
-    <li>DRYVELYVE IS NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES.</li>
-    <li>THIS INCLUDES LOST PROFITS, DATA LOSS, TAX PENALTIES, OR BUSINESS INTERRUPTION.</li>
-    <li>DRYVELYVE'S TOTAL LIABILITY SHALL NOT EXCEED AMOUNTS YOU PAID TO DRYVELYVE IN THE 12 MONTHS PRECEDING THE CLAIM.</li>
-    <li>DRYVELYVE IS NOT LIABLE FOR GOOGLE PLAY BILLING, FIREBASE, OR OTHER THIRD-PARTY SERVICE ISSUES.</li>
-    <li>SOME JURISDICTIONS DO NOT ALLOW LIMITATION OF LIABILITY, SO THESE MAY NOT APPLY TO YOU.</li>
+    <li>GPS coordinates and trip waypoints</li>
+    <li>Trip start and end times, distance, duration</li>
+    <li>Places where you stopped and walked away from your vehicle during a trip (GPS coordinates, with the time, distance and drive time at that moment), kept only until you save the trip so you can add a missed delivery stop or end the trip there</li>
+    <li>Vehicle odometer readings and history</li>
+    <li>Expense records (fuel, maintenance, other)</li>
+    <li>Receipt photos</li>
+    <li>Earnings, platform performance, and custom categories</li>
 </ul>
-</div>
+<p>With Automatic trip detection on, GPS coordinates and motion data are processed on your device to detect when trips start and end, and background location polling runs at a reduced interval between trips to conserve battery. In Manual mode, location is collected only from when you tap START until you save or discard the trip. With trip detection off, no location is collected. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8).</p>
 
-<h2>Tax and Legal Advice Disclaimer</h2>
+<h3>2. Account Data (Stored on Firebase Authentication)</h3>
 <ul>
-    <li>DryveLyve is not a tax preparation service or legal advisor.</li>
-    <li>Consult qualified tax professionals regarding mileage data for tax purposes.</li>
-    <li>DryveLyve is not responsible for tax penalties, audits, or legal issues from App use.</li>
-    <li><strong>United States:</strong> The App provides record-keeping tools but does not guarantee IRS compliance. The IRS standard mileage rate is provided for convenience only. Verify current rates at <a href="https://irs.gov">irs.gov</a>.</li>
-    <li><strong>Canada:</strong> The App provides record-keeping tools, such as business and total kilometres and vehicle expenses, but does not guarantee CRA compliance. Self-employed drivers generally claim the business portion of actual vehicle expenses on Form T2125; the CRA per-kilometre allowance rates do not apply to them. Verify current rules at <a href="https://canada.ca/revenue-agency">canada.ca/revenue-agency</a>.</li>
-    <li>Tax laws vary by jurisdiction. Ensure records meet your local, provincial/state, and federal requirements.</li>
+    <li>Email address you provide during signup</li>
+    <li>Password (hashed by Firebase; DryveLyve never has access to the plaintext)</li>
+    <li>Firebase User ID (assigned by Google)</li>
+    <li>Email verification status</li>
 </ul>
+<p>This data is used solely to identify you when you sign in, send a verification email, allow password reset, and link your account to your subscription. Google's servers also record the IP address used for sign-in and server requests, for security and abuse prevention.</p>
 
-<h2>Indemnification</h2>
-<p>You agree to indemnify and hold harmless DryveLyve from claims, damages, losses, or expenses (including legal fees) arising from:</p>
+<h3>3. Subscription Records (Stored on Cloud Firestore)</h3>
 <ul>
-    <li>Your use of the App.</li>
-    <li>Your violation of these Terms.</li>
-    <li>Your violation of any rights of another party.</li>
-    <li>Inaccurate mileage records or tax filings.</li>
-    <li>Subscription disputes with Google Play Store.</li>
-    <li>Fraudulent or abusive use of trial periods, accounts, or developer codes.</li>
+    <li>Your subscription status, plan, expiry date, and whether it renews</li>
+    <li>The Google Play purchase token for your subscription</li>
+    <li>A one-way hash of that purchase token, linked to your account ID</li>
+    <li>If you redeem a developer code: the code and when its free access ends</li>
+    <li>A Firebase installation ID for each phone you are signed in on, and when it was last saved</li>
 </ul>
+<p>These records let DryveLyve confirm your subscription with Google Play and stop one purchase being claimed by more than one account. They contain no payment details.</p>
+<p>When your subscription ends or becomes active again, DryveLyve's Cloud Functions use the installation ID to send your phone a short message through Firebase Cloud Messaging. It says only that your subscription changed, so trip tracking turns off or back on right away. A phone's ID is removed when you sign out on it or delete your account.</p>
 
-<h2>Termination</h2>
-
-<h3>By You</h3>
+<h3>4. Restore Keys (Stored on Cloud Firestore)</h3>
 <ul>
-    <li>Cancel subscription through Google Play Store anytime.</li>
-    <li>Delete your account through the in-app or online deletion option.</li>
-    <li>Uninstall the App from your device anytime.</li>
-    <li>Uninstalling deletes all locally stored data permanently.</li>
-    <li>Deleting your account in the App removes cloud-stored account data and erases all App data on your device. Online deletion removes cloud data only.</li>
+    <li>A public key created by your phone, one per device</li>
+    <li>A counter and the date the key was last used</li>
 </ul>
+<p>A restore key signs you in automatically when you move to a new Android phone, so you do not have to type your password again. The private half never leaves your device and is held by Android's Credential Manager, not by DryveLyve. A restore key cannot be used to read your data, and one is created only after your email is verified.</p>
 
-<h3>By DryveLyve</h3>
+<h3>5. App Integrity Verification (Transient)</h3>
 <ul>
-    <li>DryveLyve may terminate access for Terms violations.</li>
-    <li>DryveLyve may discontinue the App with 30 days notice.</li>
-    <li>Service discontinuation allows active subscribers to retain access until the end of their paid subscription period.</li>
-    <li>DryveLyve reserves the right to deny service for trial abuse, account abuse, or fraud.</li>
-    <li>Termination does not entitle refunds except as required by law.</li>
+    <li>Tokens from Google's Play Integrity API confirming your app installation is genuine</li>
 </ul>
+<p>These tokens are generated on demand when sensitive operations occur. They are not stored by DryveLyve and are not linked to your personal data.</p>
 
-<h3>Effect of Termination</h3>
+<h3>6. Receipt Scanning Diagnostics (Sent to Google by ML Kit)</h3>
 <ul>
-    <li>Your license to use the App ends immediately.</li>
-    <li>You must cease all use of the App.</li>
-    <li>Local data on your device remains your property.</li>
-    <li>Export your data before termination. DryveLyve cannot retrieve it.</li>
-    <li>Subscription charges stop per Google Play cancellation timing.</li>
+    <li>Device manufacturer, model, and Android version</li>
+    <li>App package name and version</li>
+    <li>An identifier for the app installation or device, not used to identify you</li>
+    <li>Performance and error data from the scanner, such as processing time, image size, and error codes</li>
 </ul>
+<p>DryveLyve reads receipt text and scans documents with Google's ML Kit, which runs on your device. Your receipt images and their text are processed on your device and are never sent. ML Kit sends Google the diagnostic information above so Google can maintain and improve the feature. Google does not pass this data to third parties, and DryveLyve does not receive or use it.</p>
 
-<h2>Changes to Terms</h2>
-<p>DryveLyve may modify these Terms at any time. Users will be notified through:</p>
+<h3>7. Crash Reports and Feedback (Only When You Send Them)</h3>
 <ul>
-    <li>App updates.</li>
-    <li>App update change logs.</li>
-    <li>Updated "Last Updated" date.</li>
+    <li>Device manufacturer and model</li>
+    <li>Android version</li>
+    <li>App version</li>
+    <li>Crash timestamp and technical error details</li>
 </ul>
-<p>Continued use after changes constitutes acceptance. If you disagree with modified Terms, stop using the App and cancel your subscription.</p>
+<p>This information is sent only if you explicitly choose to submit a crash report or feedback via your device's email app. Crash reports contain no GPS coordinates, trip history, expense amounts or photos. Because they are sent by email, we receive the email address you send them from.</p>
 
-<h2>Governing Law</h2>
-<p><strong>United States Users:</strong> These Terms are governed by the laws of the State of Tennessee and the United States, without regard to conflict of law principles. Disputes shall be resolved in the appropriate courts of Tennessee.</p>
-<p><strong>Canadian Users:</strong> These Terms are governed by the federal laws of Canada and the laws of the province in which you reside, without regard to conflict of law principles. Disputes shall be resolved in the appropriate courts of your province of residence.</p>
+<h3>8. Optional Street Addresses (Sent to Google Only If You Turn Them On)</h3>
+<p>Street addresses are off unless you turn them on in Settings → Privacy. When they are on, the GPS coordinates of your trips (the map points, latitude and longitude, where they start, stop and end, and where delivery photos are taken) are sent to the address service built into your phone (provided by Google on most Android phones), to look up street addresses. Google returns the address and DryveLyve stores it only on your device. No trip times, distances, earnings or other details are sent with the coordinates.</p>
+<p>With street addresses off, no GPS coordinates leave your device. New trips, stops and delivery photos are saved with their GPS coordinates only, and delivery photos are printed with the date, time and GPS coordinates. Turning street addresses off never removes addresses already saved, and addresses already printed on delivery photos are part of the image. When you turn street addresses on, new trips and photos get street addresses. Trips and photos saved earlier, or restored from a backup, are looked up only if you choose that when turning them on.</p>
 
-<h2>Dispute Resolution</h2>
+<h2>What We Do NOT Collect</h2>
 <ul>
-    <li><strong>Informal Resolution:</strong> Contact DryveLyve first to attempt informal resolution.</li>
-    <li><strong>Arbitration:</strong> Unresolved disputes may be subject to binding arbitration, except where prohibited by applicable law.</li>
-    <li><strong>Class Action Waiver:</strong> Disputes are resolved individually. No class actions, except where such waiver is prohibited by applicable law.</li>
-    <li><strong>Exceptions:</strong> Either party may seek injunctive relief for intellectual property violations.</li>
+    <li><strong>GPS coordinates or trip data is never sent off your device,</strong> except GPS coordinates for optional street addresses (section 8).</li>
+    <li>No names, phone numbers, addresses, or other identifying information beyond your email.</li>
+    <li>No expense amounts, earnings, or financial transactions are transmitted externally.</li>
+    <li>No analytics or automatic crash-reporting tools (Google Analytics, Firebase Analytics, Crashlytics, etc.). The only diagnostic data that leaves your device is ML Kit's, described in section 6.</li>
+    <li>No advertising networks or tracking pixels.</li>
+    <li>No social media integrations.</li>
+    <li>We do not sell or rent your data, and we share it only with the Google services listed in this policy, as described in sections 6 and 8.</li>
 </ul>
 
-<h2>Miscellaneous</h2>
-
-<h3>Severability</h3>
-<p>If any provision is found unenforceable, remaining provisions remain in effect. Invalid provisions will be modified to the minimum extent necessary.</p>
-
-<h3>Waiver</h3>
-<p>Failure to enforce any right does not constitute waiver. Waivers must be in writing and signed by an authorized representative.</p>
-
-<h3>Third-Party Services</h3>
+<h2>Third-Party Services</h2>
+<p>DryveLyve uses the following Google services:</p>
 <ul>
-    <li><strong>Google Play Store:</strong> Governed by Google's Terms of Service.</li>
-    <li><strong>Google Play Billing:</strong> Subject to Google Play's payment terms.</li>
-    <li><strong>Firebase (Authentication, Firestore, Cloud Functions, Cloud Messaging, App Check):</strong> Subject to Google's Firebase Terms of Service.</li>
-    <li><strong>Google ML Kit:</strong> Subject to Google's ML Kit Terms of Service.</li>
-    <li><strong>Street Address Lookup (optional, off by default):</strong> When you turn on street addresses, the GPS coordinates of your trips and delivery photos are sent to the address service built into your phone (provided by Google on most Android phones) to look up street addresses. Subject to that provider's terms.</li>
-    <li><strong>No Liability:</strong> DryveLyve is not responsible for third-party service failures.</li>
-    <li><strong>Changes:</strong> Google may change services or terms anytime.</li>
+    <li><strong>Firebase Authentication</strong> — account creation, sign-in, password reset, email verification</li>
+    <li><strong>Cloud Firestore</strong> — subscription records, restore keys, and phone installation IDs</li>
+    <li><strong>Firebase Cloud Messaging</strong> — tells your phone when your subscription changes</li>
+    <li><strong>Firebase App Check (Play Integrity provider)</strong> — fraud prevention</li>
+    <li><strong>Google Play Integrity API</strong> — app installation verification</li>
+    <li><strong>Google Play Billing</strong> — subscription processing and verification</li>
+    <li><strong>Google Play Services (Location and Activity Recognition)</strong> — runs on-device; no trip data transmitted</li>
+    <li><strong>Cloud Functions</strong> — verifies purchases with Google Play, checks restore keys, and sends subscription change messages</li>
+    <li><strong>Android Credential Manager</strong> — holds the restore key on your device</li>
+    <li><strong>Google ML Kit</strong> — reads receipt text and scans documents on your device; sends diagnostic data to Google (section 6)</li>
+    <li><strong>Address service built into your phone (provided by Google on most Android phones)</strong> — only if you turn on street addresses; receives the GPS coordinates of your trips and returns street addresses (section 8)</li>
+</ul>
+<p>These services are governed by Google's Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+<p>DryveLyve does NOT use analytics tools, advertising networks, or marketing platforms.</p>
+
+<h2>Device Permissions Explained</h2>
+<p>The following permissions are used by the app:</p>
+
+<h3>Location Permissions (Asked When You Turn On Trip Detection)</h3>
+<ul>
+    <li><strong>Precise Location (GPS):</strong> Records your trips: trip start and stop points and waypoints for mileage calculation</li>
+    <li><strong>Background Location:</strong> Needed only for Automatic trips ("Allow all the time")</li>
+    <li><strong>Local Processing:</strong> All location data is processed and stored locally on your device and is never transmitted externally, except GPS coordinates sent for optional street addresses (section 8)</li>
 </ul>
 
-<h3>Language</h3>
-<p>These Terms are available in English and French. Both versions are equally valid. If you are in Quebec, the French version was provided to you first; if you chose the English version, you expressly agreed to be bound by it.</p>
+<h3>Activity Recognition (Asked When You Turn On Trip Detection)</h3>
+<ul>
+    <li><strong>Purpose:</strong> Detects whether you are stationary, walking, or driving</li>
+    <li><strong>Needed for:</strong> Either trip detection mode</li>
+    <li><strong>Usage:</strong> Prevents false trip detection and improves accuracy, and notices when you walk away from your vehicle during a trip so stops you did not mark can be listed when you save</li>
+    <li><strong>Local Only:</strong> Activity data is processed on-device and never transmitted</li>
+</ul>
 
-<h3>Assignment</h3>
-<p>You may not assign these Terms without consent from DryveLyve. DryveLyve may assign to any affiliate or successor without notice.</p>
+<h3>Notifications (Optional)</h3>
+<ul>
+    <li><strong>Purpose:</strong> Persistent notification during trip tracking and alerts for subscription status</li>
+    <li><strong>Usage:</strong> Shows your trip in progress and alerts. You can turn them off; trips still record.</li>
+</ul>
 
-<h3>Force Majeure</h3>
-<p>DryveLyve is not liable for failures due to circumstances beyond reasonable control, including natural disasters, government actions, or third-party service failures.</p>
+<h3>Camera (Optional)</h3>
+<ul>
+    <li><strong>Purpose:</strong> Capture receipt photos for expense tracking</li>
+    <li><strong>Local Only:</strong> Photos are stored locally on your device</li>
+</ul>
+
+<h3>Photos and Files (No Permission Needed)</h3>
+<ul>
+    <li><strong>Gallery photos:</strong> You can add receipt photos from your gallery using Android's photo picker. DryveLyve receives only the photos you choose and cannot see the rest of your gallery.</li>
+    <li><strong>Exported reports:</strong> CSV reports are saved to the Documents/DryveLyve folder on your phone, or on Android 9 and older, to the place you choose.</li>
+    <li><strong>Backups:</strong> Saved only to the folder you choose.</li>
+</ul>
+
+<h3>Internet (Required)</h3>
+<ul>
+    <li><strong>Purpose:</strong> Firebase Authentication, Cloud Firestore, Cloud Functions, Firebase Cloud Messaging, Play Integrity, Google Play Billing, ML Kit diagnostics, and optional street addresses</li>
+    <li><strong>No Trip Data Transmission:</strong> Your trip data, location history, expense records, and photos are never transmitted over the internet, except GPS coordinates for optional street addresses (section 8)</li>
+</ul>
+
+<h2>Data Storage and Retention</h2>
+
+<h3>Local Storage (Your Device)</h3>
+<ul>
+    <li>All trip data, expenses, vehicles, photos, and settings are stored in a private SQLite database in your app's private directory</li>
+    <li>Uninstalling the app, or deleting your account in the app, permanently deletes this data. Backups and exported reports you saved outside the app are not deleted</li>
+    <li><strong>App backup is turned off.</strong> DryveLyve data is never copied to Google Drive or any cloud backup. A direct phone-to-phone transfer during Android setup does copy it to the new phone. Use the in-app export or backup feature to keep your own copy</li>
+</ul>
+
+<h3>Your Own Backups (Optional)</h3>
+<ul>
+    <li>You can choose a folder and turn on automatic daily and yearly backups, and you can export a backup manually at any time</li>
+    <li>A backup file contains your trips, vehicles, odometer records, expenses, earnings, custom platforms and categories, and your receipt and delivery photos</li>
+    <li>Backup files do not contain your email address, account details, or subscription information</li>
+    <li>Backup files are written only to the folder you choose and are never uploaded to DryveLyve or read by anyone else. If you pick a folder that syncs to a cloud service, that service's terms apply to the copy it holds</li>
+    <li>Yearly archive backups are kept for the number of years you select in Settings</li>
+    <li>These files remain after you uninstall the app, and anyone with access to that folder can open them, so choose a location you control</li>
+</ul>
+
+<h3>Cloud Storage (Google)</h3>
+<ul>
+    <li>Firebase Authentication account data is retained while your account exists</li>
+    <li>Subscription records, developer code records, restore keys, and phone installation IDs are retained while your account exists (a phone's ID is removed when you sign out on it)</li>
+    <li>A one-way hash of your Google Play purchase token, linked to your account ID, is retained after account deletion so the same purchase cannot be claimed by another account</li>
+    <li>Your Firebase Authentication account data, subscription record, developer code record, restore keys, and phone installation IDs are permanently deleted when you delete your account through the in-app or online deletion option</li>
+    <li>Data is stored in Google's United States data centers</li>
+</ul>
+<p><strong>No DryveLyve Servers:</strong> DryveLyve does not operate its own servers. All cloud-stored data is held by Google Cloud / Firebase.</p>
+
+<h2>Account Deletion</h2>
+<p>You may delete your DryveLyve account at any time:</p>
+<ul>
+    <li><strong>In the App:</strong> Open the Account screen → tap "Delete Account"</li>
+    <li><strong>Online:</strong> Visit <a href="https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html">https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html</a></li>
+</ul>
+<p><strong>Before you delete:</strong> Deleting your account does not cancel your Google Play subscription. Cancel it first in the Play Store, or you will keep being charged. The delete screen has a Manage Subscription button that opens it.</p>
+<p>Deleting your account in the app removes:</p>
+<ul>
+    <li>Your Firebase Authentication account (email and password hash)</li>
+    <li>Your subscription record and any developer code record on Cloud Firestore</li>
+    <li>Every restore key for your account, on this device and in the cloud</li>
+    <li>The installation ID saved for each of your phones</li>
+    <li>Everything DryveLyve stores on this phone: all trips, expenses, vehicles, receipt and delivery photos, and settings. DryveLyve closes when it finishes.</li>
+</ul>
+<p>Backups and exported reports you saved outside the app are not deleted. They are your files to keep or delete.</p>
+<p>A deletion request made online removes your cloud data but cannot reach your phone. To remove the data on your phone, uninstall the app.</p>
+<p>One item is deliberately kept after deletion. It cannot be turned back into your purchase token, and it is used only to stop the same purchase being claimed by another account:</p>
+<ul>
+    <li>A one-way hash of your Google Play purchase token, linked to your former account ID, so the same purchase cannot be claimed by another account</li>
+</ul>
+
+<h2>Subscription and Payment Processing</h2>
+<ul>
+    <li><strong>Google Play Billing:</strong> All subscription and payment processing is handled entirely by Google Play Store</li>
+    <li><strong>Free Trial:</strong> Eligible first-time subscribers can get a free trial, managed by Google Play, which shows its length before you confirm. Google Play decides who is eligible.</li>
+    <li><strong>No Payment Data:</strong> DryveLyve never sees or stores your credit card information, billing address, or payment details</li>
+    <li><strong>Verification:</strong> Subscription status is verified periodically with Google Play Billing</li>
+</ul>
+
+<h2>Children's Privacy</h2>
+<p>DryveLyve is intended for adults (18 years of age or older) who track mileage for gig work, business, or personal purposes. We do not knowingly collect information from minors.</p>
+
+<h2>Availability and International Users</h2>
+<p>DryveLyve is currently available in the United States and Canada. Cloud-stored account data is held in Google's United States data centers. For users outside the US, account data may be subject to international transfer, protected by the safeguards Google uses for international transfers, such as Standard Contractual Clauses.</p>
+
+<h2>Data Security Recommendations</h2>
+<p>Local data security depends on protecting your device:</p>
+<ul>
+    <li>Enable device encryption (automatic on most modern Android devices)</li>
+    <li>Use a strong screen lock (PIN, pattern, password, or biometric)</li>
+    <li>Enable remote device wipe (Find My Device)</li>
+    <li>Keep your device OS and apps updated</li>
+    <li>Report lost or stolen devices to your carrier immediately</li>
+</ul>
+
+<h2>Your Privacy Rights</h2>
+<ul>
+    <li><strong>Access:</strong> Local data is accessible via the app. Cloud-stored data (your email, verification status, and subscription status) is displayed in the app's Account and Subscription screens.</li>
+    <li><strong>Export:</strong> Export local trip and expense data as PDF or CSV from Reports.</li>
+    <li><strong>Deletion:</strong> Delete your account in the app to remove your cloud data and everything DryveLyve keeps on your phone. Backups and exported reports you saved outside the app are not deleted. Online deletion removes cloud data only; uninstall to remove the data on your phone.</li>
+    <li><strong>Withdraw Consent:</strong> Delete your account at any time to withdraw consent and stop all processing of your email. Signing out stops this phone from contacting DryveLyve's cloud services.</li>
+</ul>
+
+<h2>Legal Compliance</h2>
+
+<h3>GDPR (European Users)</h3>
+<p>DryveLyve is currently available only in the United States and Canada. If you access the app from a European jurisdiction:</p>
+<ul>
+    <li><strong>Data Controller:</strong> DryveLyve (Spring Hill, Tennessee, USA), through its use of Firebase services managed by Google</li>
+    <li><strong>Legal Basis:</strong> Consent (given when you agree to this policy during setup) and contract performance</li>
+    <li><strong>Data Processor:</strong> Google LLC (via Firebase Authentication, Cloud Firestore, Cloud Functions, Firebase Cloud Messaging, App Check, Play Integrity, ML Kit, and the address service if you turn on street addresses)</li>
+    <li><strong>International Transfer:</strong> Account data is stored in Google's United States data centers under Standard Contractual Clauses</li>
+    <li><strong>Your Rights:</strong> Access, rectification, erasure, restriction, portability, and objection</li>
+    <li><strong>Right to Erasure:</strong> Use the in-app or online account deletion feature</li>
+</ul>
+
+<h3>CCPA (California Users)</h3>
+<ul>
+    <li><strong>No Sale of Data:</strong> DryveLyve does not sell, rent, or share your personal information</li>
+    <li><strong>What We Collect:</strong> Email address, subscription status, a restore key, and a Firebase installation ID for each signed-in phone (account data), plus ML Kit's receipt-scanning diagnostics sent to Google (section 6), and the GPS coordinates of your trips only if you turn on street addresses (section 8). All other trip data and all financial data stay on your device.</li>
+    <li><strong>Right to Know / Delete:</strong> Use the in-app or online deletion feature</li>
+</ul>
+
+<h3>PIPEDA (Canadian Users)</h3>
+<p>DryveLyve complies with Canada's Personal Information Protection and Electronic Documents Act:</p>
+<ul>
+    <li><strong>Consent:</strong> Granted when you agree to this policy during setup and through device permission grants</li>
+    <li><strong>Purpose Limitation:</strong> Email used solely for account management</li>
+    <li><strong>Limiting Collection:</strong> Only data strictly necessary for the stated purpose is collected</li>
+    <li><strong>No Disclosure:</strong> Personal data is never disclosed to third parties beyond Google (acting as processor)</li>
+    <li><strong>Accuracy:</strong> You can update your account by deleting and re-creating</li>
+    <li><strong>Safeguards:</strong> Firebase data is encrypted in transit and at rest by Google</li>
+    <li><strong>Individual Access:</strong> Through the app and Google's Firebase Authentication</li>
+    <li><strong>Challenging Compliance:</strong> Contact <a href="mailto:dryvelyve.supp0rt@gmail.com">dryvelyve.supp0rt@gmail.com</a></li>
+</ul>
+
+<h3>Quebec Law 25</h3>
+<ul>
+    <li><strong>Privacy by Default:</strong> Trip data is local-only by default</li>
+    <li><strong>Transparency:</strong> This policy details all data collection and processing</li>
+    <li><strong>Consent:</strong> Required during setup; revocable at any time by deleting your account, or by uninstalling the App if you have no account</li>
+    <li><strong>Data Portability:</strong> Trip data can be exported via the in-app export feature</li>
+    <li><strong>Right to Erasure:</strong> In-app or online account deletion</li>
+    <li><strong>No Profiling:</strong> No automated profiling or decision-making</li>
+    <li><strong>Privacy Officer:</strong> <a href="mailto:dryvelyve.supp0rt@gmail.com">dryvelyve.supp0rt@gmail.com</a></li>
+</ul>
+
+<h2>Changes to This Privacy Policy</h2>
+<p>DryveLyve may update this Privacy Policy to reflect changes in features, legal requirements, or third-party services. When changes are made:</p>
+<ul>
+    <li>The "Last Updated" date will be revised</li>
+    <li>Significant changes will be communicated through app updates</li>
+    <li>You may be required to review and accept the updated policy before continuing to use the app</li>
+    <li>Continued use after changes constitutes acceptance of the updated policy</li>
+</ul>
+
+<h2>Language</h2>
+<p>This Privacy Policy is available in English and French. In Canada, both versions are equally valid. In the United States, the French version is provided for convenience, and if the two versions differ, the English version prevails.</p>
 
 <h2>Contact Information</h2>
-<p>Questions about these Terms, subscription issues, or need support:</p>
+<p>If you have questions about this Privacy Policy or need assistance:</p>
 <ul>
     <li><strong>Email:</strong> <a href="mailto:dryvelyve.supp0rt@gmail.com">dryvelyve.supp0rt@gmail.com</a></li>
     <li><strong>Developer:</strong> DryveLyve Support</li>
     <li><strong>Location:</strong> Spring Hill, Tennessee, United States</li>
 </ul>
 
-<h2>Entire Agreement</h2>
-<p>These Terms, together with the Privacy Policy, constitute the entire agreement between you and DryveLyve. These supersede all prior agreements or understandings.</p>
+<h2>Your Consent</h2>
+<p>By using DryveLyve, you consent to:</p>
+<ul>
+    <li>Local processing of GPS and motion data for trip detection</li>
+    <li>If you subscribe, creation of a Firebase Authentication account using your email and password</li>
+    <li>Verification of app installation integrity via Google Play Integrity</li>
+    <li>Subscription verification through Google Play Billing</li>
+    <li>Storage of your subscription status and Google Play purchase record in Cloud Firestore</li>
+    <li>Creation of a restore key so you can be signed in automatically on a new phone</li>
+    <li>Storage of a Firebase installation ID for each phone you are signed in on, so it can be told when your subscription changes</li>
+    <li>ML Kit sending receipt-scanning diagnostic data to Google, as described in section 6</li>
+    <li>If you turn on street addresses, the GPS coordinates of your trips being sent to the address service built into your phone (provided by Google on most Android phones), as described in section 8</li>
+    <li>Optional sharing of crash reports or feedback via email when you choose to do so</li>
+</ul>
+<p>If you do not agree, please do not use the app. Account deletion is available at any time.</p>
+
+<h2>Privacy by Design</h2>
+<p>DryveLyve was designed with privacy as a core principle:</p>
+<ul>
+    <li>Trip data, location history, and personal financial data remain on your device</li>
+    <li>Only account and subscription identifiers (email, subscription status, a restore key, and a Firebase installation ID for each signed-in phone), ML Kit's scanner diagnostics, and (if you turn them on) the GPS coordinates of your trips, for street addresses, leave the device</li>
+    <li>No analytics tools, no advertising, no behavioral tracking</li>
+    <li>Full data sovereignty over your trip content</li>
+    <li>Account deletion available at any time, both in-app and online</li>
+</ul>
 
 <hr>
 
 <div class="footer">
-    <p><em>By using DryveLyve, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</em></p>
+    <p><em>This Privacy Policy provides complete transparency about DryveLyve's data practices and your control over your personal information.</em></p>
     <p>© 2026 DryveLyve. All rights reserved.</p>
 </div>
 
