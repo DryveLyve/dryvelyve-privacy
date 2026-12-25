@@ -82,7 +82,7 @@
 <h1>Politique de confidentialité de DryveLyve</h1>
 <div class="meta">
     <strong>Date d'entrée en vigueur :</strong> 24 mai 2026<br>
-    <strong>Dernière mise à jour :</strong> 22 décembre 2026
+    <strong>Dernière mise à jour :</strong> 25 décembre 2026
 </div>
 <p class="meta"><a href="./" lang="en" hreflang="en">English version</a></p>
 
@@ -91,7 +91,7 @@
 
 <div class="intro-callout">
     <p><strong>Votre contenu reste d'abord sur votre appareil :</strong> Toutes les données de trajet, l'historique de localisation, les dossiers de dépenses, les fiches de véhicule, les photos de reçus et les rapports sont conservés uniquement sur votre appareil et ne le quittent jamais, à l'exception des coordonnées GPS de vos trajets, transmises pour obtenir les adresses civiques si vous activez cette option (section 8).</p>
-    <p><strong>Services infonuagiques pour votre compte :</strong> Depuis la version 10, DryveLyve utilise les services Firebase de Google pour gérer votre compte et vérifier votre admissibilité à l'abonnement. Ce qui est conservé dans le nuage se limite à votre compte et à votre abonnement : votre adresse courriel, l'état de votre abonnement avec son dossier d'achat Google Play, une clé de restauration servant à vous reconnecter sur un nouveau téléphone, et un identifiant d'installation Firebase pour chaque téléphone sur lequel vous êtes connecté, utilisé uniquement pour indiquer à ce téléphone que votre abonnement a changé. Vos données de trajet, vos dépenses, vos reçus et vos revenus ne sont jamais conservés dans le nuage.</p>
+    <p><strong>Services infonuagiques pour votre compte :</strong> Depuis la version 10, DryveLyve utilise les services Firebase de Google pour gérer votre compte et vérifier votre admissibilité à l'abonnement. Ce qui est conservé dans le nuage se limite à votre compte et à votre abonnement : votre adresse courriel, l'état de votre abonnement avec son dossier d'achat Google Play, une clé de restauration servant à vous reconnecter sur un nouveau téléphone, le nombre de requêtes récentes de votre compte, utilisé pour prévenir les abus, et un identifiant d'installation Firebase pour chaque téléphone sur lequel vous êtes connecté, utilisé uniquement pour indiquer à ce téléphone que votre abonnement a changé. Vos données de trajet, vos dépenses, vos reçus et vos revenus ne sont jamais conservés dans le nuage.</p>
 </div>
 
 <h2>Renseignements que nous recueillons</h2>
@@ -124,6 +124,7 @@
     <li>Un hachage à sens unique de ce jeton d'achat, lié à l'identifiant de votre compte</li>
     <li>Si vous utilisez un code de développeur : le code et la date de fin de l'accès gratuit qu'il donne</li>
     <li>Un identifiant d'installation Firebase pour chaque téléphone sur lequel vous êtes connecté, et la date de sa dernière mise à jour</li>
+    <li>Le nombre de requêtes récentes de votre compte au serveur de DryveLyve, utilisé pour prévenir les abus. Il est supprimé avec votre compte</li>
 </ul>
 <p>Ces dossiers permettent à DryveLyve de confirmer votre abonnement auprès de Google Play et d'empêcher qu'un même achat soit réclamé par plus d'un compte. Ils ne contiennent aucun renseignement de paiement.</p>
 <p>Lorsque votre abonnement prend fin ou redevient actif, les Cloud Functions de DryveLyve utilisent l'identifiant d'installation pour envoyer un court message à votre téléphone au moyen de Firebase Cloud Messaging. Ce message indique seulement que votre abonnement a changé, afin que le suivi des trajets s'arrête ou reprenne immédiatement. L'identifiant d'un téléphone est supprimé lorsque vous vous déconnectez sur ce téléphone ou que vous supprimez votre compte.</p>
@@ -271,7 +272,7 @@
     <li><strong>Dans l'application :</strong> Ouvrez l'écran Compte → touchez « Supprimer le compte »</li>
     <li><strong>En ligne :</strong> Visitez <a href="https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html">https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html</a></li>
 </ul>
-<p><strong>Avant de supprimer votre compte :</strong> La suppression de votre compte n'annule pas votre abonnement Google Play. Annulez-le d'abord dans le Play Store, sinon vous continuerez d'être facturé. L'écran de suppression comporte un bouton Gérer l'Abonnement qui ouvre votre abonnement dans le Play Store.</p>
+<p><strong>Avant de supprimer votre compte :</strong> La suppression de votre compte dans l'application annule aussi votre abonnement Google Play. Vous perdez le temps payé qu'il vous reste, et il n'est pas remboursé, sauf si la loi l'exige. Si vous nous demandez par courriel de supprimer votre compte, annulez d'abord votre abonnement dans le Play Store, sinon vous continuerez d'être facturé.</p>
 <p>La suppression de votre compte dans l'application supprime :</p>
 <ul>
     <li>Votre compte Firebase Authentication (adresse courriel et hachage du mot de passe)</li>
