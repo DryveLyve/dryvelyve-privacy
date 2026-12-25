@@ -82,7 +82,7 @@
 <h1>DryveLyve Privacy Policy</h1>
 <div class="meta">
     <strong>Effective Date:</strong> May 24, 2026<br>
-    <strong>Last Updated:</strong> December 22, 2026
+    <strong>Last Updated:</strong> December 25, 2026
 </div>
 <p class="meta"><a href="privacy-fr.html" lang="fr-CA" hreflang="fr-CA">Version française</a></p>
 
@@ -91,7 +91,7 @@
 
 <div class="intro-callout">
     <p><strong>Local-First for Your Content:</strong> All trip data, location history, expense records, vehicle records, receipt photos, and reports are stored only on your device and never leave it, except the GPS coordinates of your trips, sent for street addresses if you turn that option on (section 8).</p>
-    <p><strong>Cloud Services for Your Account:</strong> Starting with version 10, DryveLyve uses Google's Firebase services to manage your account and verify subscription eligibility. What is stored in the cloud is limited to your account and subscription: your email address, your subscription status with its Google Play purchase record, a restore key used to sign you back in on a new phone, and a Firebase installation ID for each phone you are signed in on, used only to tell that phone when your subscription changes. Your trip data, expenses, receipts, and earnings are never stored in the cloud.</p>
+    <p><strong>Cloud Services for Your Account:</strong> Starting with version 10, DryveLyve uses Google's Firebase services to manage your account and verify subscription eligibility. What is stored in the cloud is limited to your account and subscription: your email address, your subscription status with its Google Play purchase record, a restore key used to sign you back in on a new phone, a count of your account's recent requests, used to prevent abuse, and a Firebase installation ID for each phone you are signed in on, used only to tell that phone when your subscription changes. Your trip data, expenses, receipts, and earnings are never stored in the cloud.</p>
 </div>
 
 <h2>What We Collect</h2>
@@ -124,6 +124,7 @@
     <li>A one-way hash of that purchase token, linked to your account ID</li>
     <li>If you redeem a developer code: the code and when its free access ends</li>
     <li>A Firebase installation ID for each phone you are signed in on, and when it was last saved</li>
+    <li>A count of your account's recent requests to DryveLyve's server, used to prevent abuse. It is deleted with your account</li>
 </ul>
 <p>These records let DryveLyve confirm your subscription with Google Play and stop one purchase being claimed by more than one account. They contain no payment details.</p>
 <p>When your subscription ends or becomes active again, DryveLyve's Cloud Functions use the installation ID to send your phone a short message through Firebase Cloud Messaging. It says only that your subscription changed, so trip tracking turns off or back on right away. A phone's ID is removed when you sign out on it or delete your account.</p>
@@ -271,7 +272,7 @@
     <li><strong>In the App:</strong> Open the Account screen → tap "Delete Account"</li>
     <li><strong>Online:</strong> Visit <a href="https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html">https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html</a></li>
 </ul>
-<p><strong>Before you delete:</strong> Deleting your account does not cancel your Google Play subscription. Cancel it first in the Play Store, or you will keep being charged. The delete screen has a Manage Subscription button that opens it.</p>
+<p><strong>Before you delete:</strong> Deleting your account in the app also cancels your Google Play subscription. You lose any paid time you have left, and it isn't refunded unless the law requires it. If you ask us by email to delete your account, cancel your subscription in the Play Store first, or you will keep being charged.</p>
 <p>Deleting your account in the app removes:</p>
 <ul>
     <li>Your Firebase Authentication account (email and password hash)</li>
