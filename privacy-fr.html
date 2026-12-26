@@ -82,7 +82,7 @@
 <h1>Politique de confidentialité de DryveLyve</h1>
 <div class="meta">
     <strong>Date d'entrée en vigueur :</strong> 24 mai 2026<br>
-    <strong>Dernière mise à jour :</strong> 25 décembre 2026
+    <strong>Dernière mise à jour :</strong> 26 décembre 2026
 </div>
 <p class="meta"><a href="./" lang="en" hreflang="en">English version</a></p>
 
@@ -91,7 +91,7 @@
 
 <div class="intro-callout">
     <p><strong>Votre contenu reste d'abord sur votre appareil :</strong> Toutes les données de trajet, l'historique de localisation, les dossiers de dépenses, les fiches de véhicule, les photos de reçus et les rapports sont conservés uniquement sur votre appareil et ne le quittent jamais, à l'exception des coordonnées GPS de vos trajets, transmises pour obtenir les adresses civiques si vous activez cette option (section 8).</p>
-    <p><strong>Services infonuagiques pour votre compte :</strong> Depuis la version 10, DryveLyve utilise les services Firebase de Google pour gérer votre compte et vérifier votre admissibilité à l'abonnement. Ce qui est conservé dans le nuage se limite à votre compte et à votre abonnement : votre adresse courriel, l'état de votre abonnement avec son dossier d'achat Google Play, une clé de restauration servant à vous reconnecter sur un nouveau téléphone, le nombre de requêtes récentes de votre compte, utilisé pour prévenir les abus, et un identifiant d'installation Firebase pour chaque téléphone sur lequel vous êtes connecté, utilisé uniquement pour indiquer à ce téléphone que votre abonnement a changé. Vos données de trajet, vos dépenses, vos reçus et vos revenus ne sont jamais conservés dans le nuage.</p>
+    <p><strong>Services infonuagiques pour votre compte :</strong> Depuis la version 10, DryveLyve utilise les services Firebase de Google pour gérer votre compte et vérifier votre admissibilité à l'abonnement. Ce qui est conservé dans le nuage se limite à votre compte et à votre abonnement : votre adresse courriel, l'état de votre abonnement avec son dossier d'achat Google Play, une clé de restauration servant à vous reconnecter sur un nouveau téléphone, le nombre de requêtes récentes de votre compte, utilisé pour prévenir les abus, un identifiant d'installation Firebase pour chaque téléphone sur lequel vous êtes connecté, utilisé uniquement pour indiquer à ce téléphone que votre abonnement a changé, et des codes brouillés servant à limiter les essais gratuits à un par personne et à tenir le décompte des trajets gratuits (section 3). Vos données de trajet, vos dépenses, vos reçus et vos revenus ne sont jamais conservés dans le nuage.</p>
 </div>
 
 <h2>Renseignements que nous recueillons</h2>
@@ -106,7 +106,7 @@
     <li>Photos de reçus</li>
     <li>Revenus, rendement par plateforme et catégories personnalisées</li>
 </ul>
-<p>Lorsque la détection des trajets est activée, les coordonnées GPS et les données de mouvement sont traitées sur votre appareil pour détecter le début et la fin des trajets, et entre les trajets, la localisation en arrière-plan est interrogée moins souvent pour économiser la pile. Lorsque la détection des trajets est désactivée, aucune donnée de localisation n'est recueillie. Sans abonnement, la collecte de la localisation s'arrête aussi lorsque vos trajets gratuits du mois sont épuisés et que tout trajet en cours est terminé, et reprend le 1er si la détection des trajets est toujours activée. Ces données sont conservées dans une base de données SQLite privée, dans le répertoire privé de l'application. Elles ne sont jamais transmises à DryveLyve ni à un tiers, et ne sont jamais utilisées à des fins publicitaires, de profilage, d'analyse ou à toute autre fin sans lien avec le suivi du kilométrage. La seule exception concerne les adresses civiques facultatives (section 8). L'application conserve aussi, dans ses paramètres privés sur votre appareil, le nombre de trajets gratuits utilisés chaque mois et l'heure de début des trajets déjà comptés; ces données ne sont jamais transmises à DryveLyve.</p>
+<p>Une fois les autorisations nécessaires aux trajets accordées, les coordonnées GPS et les données de mouvement sont traitées sur votre appareil pour détecter le début et la fin des trajets et, entre les trajets, la localisation en arrière-plan est interrogée moins souvent pour économiser la pile. Sans elles, aucune donnée de localisation n'est recueillie pour les trajets. Sans abonnement, la collecte de la localisation s'arrête aussi lorsque vos trajets gratuits du mois sont épuisés et que tout trajet en cours est terminé, et reprend le 1er. Ces données sont conservées dans une base de données SQLite privée, dans le répertoire privé de l'application. Elles ne sont jamais transmises à DryveLyve ni à un tiers, et ne sont jamais utilisées à des fins publicitaires, de profilage, d'analyse ou à toute autre fin sans lien avec le suivi du kilométrage. La seule exception concerne les adresses civiques facultatives (section 8). L'application conserve aussi, dans ses paramètres privés sur votre appareil, le nombre de trajets gratuits utilisés chaque mois et l'heure de début des trajets déjà comptés; les heures de début ne sont jamais transmises à DryveLyve, et le nombre n'est transmis que de la façon décrite à la section 3.</p>
 
 <h3>2. Données de compte (conservées dans Firebase Authentication)</h3>
 <ul>
@@ -115,7 +115,7 @@
     <li>Identifiant d'utilisateur Firebase (attribué par Google)</li>
     <li>État de la vérification de l'adresse courriel</li>
 </ul>
-<p>Ces données servent uniquement à vous identifier lorsque vous vous connectez, à envoyer un courriel de vérification, à permettre la réinitialisation du mot de passe et à lier votre compte à votre abonnement. Les serveurs de Google enregistrent aussi l'adresse IP utilisée pour la connexion et les requêtes au serveur, à des fins de sécurité et de prévention des abus.</p>
+<p>Ces données servent à vous identifier lorsque vous vous connectez, à envoyer un courriel de vérification, à permettre la réinitialisation du mot de passe, à lier votre compte à votre abonnement et à limiter les essais gratuits à un par personne. Les serveurs de Google enregistrent aussi l'adresse IP utilisée pour la connexion et les requêtes au serveur, à des fins de sécurité et de prévention des abus.</p>
 
 <h3>3. Dossiers d'abonnement (conservés dans Cloud Firestore)</h3>
 <ul>
@@ -127,6 +127,8 @@
     <li>Le nombre de requêtes récentes de votre compte au serveur de DryveLyve, utilisé pour prévenir les abus. Il est supprimé avec votre compte</li>
 </ul>
 <p>Ces dossiers permettent à DryveLyve de confirmer votre abonnement auprès de Google Play et d'empêcher qu'un même achat soit réclamé par plus d'un compte. Ils ne contiennent aucun renseignement de paiement.</p>
+<p><strong>Vérification de l'essai gratuit :</strong> Lorsque vous ouvrez l'écran d'abonnement en étant connecté, l'application envoie à notre serveur un code brouillé de l'identifiant Android de votre téléphone afin de vérifier si un essai gratuit a déjà été utilisé. Si vous en commencez un, nous conservons un code brouillé de votre adresse courriel et un autre de l'identifiant de votre téléphone pendant 3 ans, même après la suppression de votre compte. Ils sont conservés séparément et servent uniquement à empêcher les essais gratuits répétés. Si vous croyez qu'une décision est erronée, écrivez-nous et une personne la révisera.</p>
+<p><strong>Décompte des trajets gratuits :</strong> Sans abonnement, l'application envoie le même type de code de téléphone et le nombre de trajets gratuits utilisés ce mois-ci, afin que la réinstallation ne remette pas le décompte à zéro. Aucun trajet, aucune localisation ni aucun nom n'est transmis. Ce dossier est supprimé dans un délai de 2 mois.</p>
 <p>Lorsque votre abonnement prend fin ou redevient actif, les Cloud Functions de DryveLyve utilisent l'identifiant d'installation pour envoyer un court message à votre téléphone au moyen de Firebase Cloud Messaging. Ce message indique seulement que votre abonnement a changé, afin que l'application passe immédiatement des trajets illimités aux trajets mensuels gratuits, ou l'inverse. L'identifiant d'un téléphone est supprimé lorsque vous vous déconnectez sur ce téléphone ou que vous supprimez votre compte.</p>
 
 <h3>4. Clés de restauration (conservées dans Cloud Firestore)</h3>
@@ -167,7 +169,7 @@
 <h2>Renseignements que nous ne recueillons PAS</h2>
 <ul>
     <li><strong>Les coordonnées GPS et les données de trajet ne quittent jamais votre appareil,</strong> à l'exception des coordonnées GPS transmises pour les adresses civiques facultatives (section 8).</li>
-    <li>Aucun nom, numéro de téléphone, adresse ni autre renseignement permettant de vous identifier, à part votre adresse courriel.</li>
+    <li>Aucun nom, numéro de téléphone, adresse ni autre renseignement permettant de vous identifier, à part votre adresse courriel et le code brouillé du téléphone décrit à la section 3.</li>
     <li>Aucun montant de dépense, revenu ni opération financière n'est transmis à l'extérieur.</li>
     <li>Aucun outil d'analyse ni de rapport de plantage automatique (Google Analytics, Firebase Analytics, Crashlytics, etc.). Les seules données de diagnostic qui quittent votre appareil sont celles de ML Kit, décrites à la section 6.</li>
     <li>Aucun réseau publicitaire ni pixel de suivi.</li>
@@ -179,13 +181,13 @@
 <p>DryveLyve utilise les services Google suivants :</p>
 <ul>
     <li><strong>Firebase Authentication</strong> — création de compte, connexion, réinitialisation du mot de passe, vérification de l'adresse courriel</li>
-    <li><strong>Cloud Firestore</strong> — dossiers d'abonnement, clés de restauration et identifiants d'installation des téléphones</li>
+    <li><strong>Cloud Firestore</strong> — dossiers d'abonnement, clés de restauration, identifiants d'installation des téléphones, dossiers d'essai gratuit et décomptes des trajets gratuits</li>
     <li><strong>Firebase Cloud Messaging</strong> — indique à votre téléphone que votre abonnement a changé</li>
     <li><strong>Firebase App Check (fournisseur Play Integrity)</strong> — prévention de la fraude</li>
     <li><strong>API Google Play Integrity</strong> — vérification de l'installation de l'application</li>
     <li><strong>Google Play Billing</strong> — traitement et vérification des abonnements</li>
     <li><strong>Services Google Play (localisation et reconnaissance de l'activité)</strong> — fonctionnent sur l'appareil; aucune donnée de trajet n'est transmise</li>
-    <li><strong>Cloud Functions</strong> — vérifient les achats auprès de Google Play, contrôlent les clés de restauration et envoient les messages de changement d'abonnement</li>
+    <li><strong>Cloud Functions</strong> — vérifient les achats auprès de Google Play, contrôlent les clés de restauration et l'admissibilité à l'essai gratuit, tiennent le décompte des trajets gratuits et envoient les messages de changement d'abonnement</li>
     <li><strong>Gestionnaire d'identifiants Android (Credential Manager)</strong> — détient la clé de restauration sur votre appareil</li>
     <li><strong>Google ML Kit</strong> — lit le texte des reçus et numérise les documents sur votre appareil; transmet des données de diagnostic à Google (section 6)</li>
     <li><strong>Service d'adresses intégré à votre téléphone (fourni par Google sur la plupart des téléphones Android)</strong> — seulement si vous activez les adresses civiques; reçoit les coordonnées GPS de vos trajets et renvoie les adresses civiques (section 8)</li>
@@ -196,14 +198,14 @@
 <h2>Explication des autorisations de l'appareil</h2>
 <p>L'application utilise les autorisations suivantes :</p>
 
-<h3>Autorisations de localisation (demandées lorsque vous activez la détection des trajets)</h3>
+<h3>Autorisations de localisation (demandées pendant la configuration)</h3>
 <ul>
-    <li><strong>Localisation précise (GPS) :</strong> Enregistre vos trajets : points de départ et d'arrêt et points de passage pour le calcul du kilométrage</li>
+    <li><strong>Localisation précise (GPS) :</strong> Enregistre vos trajets : points de départ et d'arrêt et points de passage, afin de calculer le kilométrage</li>
     <li><strong>Localisation en arrière-plan :</strong> Nécessaire pour que les trajets démarrent d'eux-mêmes (« Toujours autoriser »)</li>
     <li><strong>Traitement local :</strong> Toutes les données de localisation sont traitées et conservées localement sur votre appareil et ne sont jamais transmises à l'extérieur, à l'exception des coordonnées GPS transmises pour les adresses civiques facultatives (section 8)</li>
 </ul>
 
-<h3>Reconnaissance de l'activité (demandée lorsque vous activez la détection des trajets)</h3>
+<h3>Reconnaissance de l'activité (demandée pendant la configuration)</h3>
 <ul>
     <li><strong>Objet :</strong> Détecte si vous êtes immobile, à pied ou au volant</li>
     <li><strong>Nécessaire pour :</strong> La détection des trajets</li>
@@ -214,7 +216,7 @@
 <h3>Notifications (facultatives)</h3>
 <ul>
     <li><strong>Objet :</strong> Notification permanente pendant le suivi des trajets et alertes sur l'état de l'abonnement</li>
-    <li><strong>Utilisation :</strong> Affichent votre trajet en cours et les alertes. Vous pouvez les désactiver; les trajets sont quand même enregistrés.</li>
+    <li><strong>Utilisation :</strong> Affichent votre trajet en cours et des alertes. Vous pouvez les désactiver; les trajets sont quand même enregistrés.</li>
 </ul>
 
 <h3>Appareil photo (facultatif)</h3>
@@ -261,6 +263,7 @@
     <li>Les données de compte Firebase Authentication sont conservées tant que votre compte existe</li>
     <li>Les dossiers d'abonnement, les dossiers de codes développeur, les clés de restauration et les identifiants d'installation des téléphones sont conservés tant que votre compte existe (l'identifiant d'un téléphone est supprimé lorsque vous vous déconnectez sur ce téléphone)</li>
     <li>Un hachage à sens unique de votre jeton d'achat Google Play, lié à l'identifiant de votre compte, est conservé après la suppression du compte afin que le même achat ne puisse pas être réclamé par un autre compte</li>
+    <li>Les dossiers d'essai gratuit sont conservés pendant 3 ans, et les décomptes des trajets gratuits, jusqu'à 2 mois (section 3)</li>
     <li>Vos données de compte Firebase Authentication, votre dossier d'abonnement, votre dossier de code de développeur, vos clés de restauration et les identifiants d'installation de vos téléphones sont supprimés définitivement lorsque vous supprimez votre compte au moyen de l'option de suppression dans l'application ou en ligne</li>
     <li>Les données sont conservées dans les centres de données de Google situés aux États-Unis</li>
 </ul>
@@ -283,15 +286,16 @@
 </ul>
 <p>Les sauvegardes et les rapports exportés que vous avez enregistrés en dehors de l'application ne sont pas supprimés. Ce sont vos fichiers; vous pouvez les garder ou les supprimer.</p>
 <p>Une demande de suppression faite en ligne supprime vos données dans le nuage, mais ne peut pas atteindre votre téléphone. Pour supprimer les données de votre téléphone, désinstallez l'application.</p>
-<p>Un seul élément est délibérément conservé après la suppression. Il ne peut pas être reconverti en votre jeton d'achat, et il sert uniquement à empêcher qu'un autre compte réclame le même achat :</p>
+<p>Les éléments suivants sont délibérément conservés après la suppression, uniquement pour prévenir les abus :</p>
 <ul>
     <li>Un hachage à sens unique de votre jeton d'achat Google Play, lié à l'identifiant de votre ancien compte, afin que le même achat ne puisse pas être réclamé par un autre compte</li>
+    <li>Si vous avez utilisé un essai gratuit, un code brouillé de votre adresse courriel et un autre de l'identifiant de votre téléphone, conservés pendant 3 ans afin qu'un essai gratuit ne puisse pas être utilisé deux fois</li>
 </ul>
 
 <h2>Abonnement et traitement des paiements</h2>
 <ul>
     <li><strong>Google Play Billing :</strong> Tout le traitement des abonnements et des paiements est assuré par le Google Play Store</li>
-    <li><strong>Essai gratuit :</strong> Les nouveaux abonnés admissibles peuvent obtenir un essai gratuit, géré par Google Play, qui en affiche la durée avant votre confirmation. Google Play détermine qui est admissible.</li>
+    <li><strong>Essai gratuit :</strong> Les nouveaux abonnés admissibles peuvent obtenir un essai gratuit, géré par Google Play, qui en affiche la durée avant votre confirmation. Google Play et DryveLyve vérifient tous deux l'admissibilité. Si votre adresse courriel ou votre téléphone a déjà servi à un essai, vous pouvez quand même vous abonner au prix courant.</li>
     <li><strong>Aucune donnée de paiement :</strong> DryveLyve ne voit ni ne conserve jamais les renseignements de votre carte de crédit, votre adresse de facturation ni vos renseignements de paiement</li>
     <li><strong>Vérification :</strong> L'état de l'abonnement est vérifié périodiquement auprès de Google Play Billing</li>
 </ul>
@@ -316,8 +320,8 @@
 <ul>
     <li><strong>Accès :</strong> Les données locales sont accessibles dans l'application. Les données conservées dans le nuage (votre adresse courriel, l'état de la vérification et l'état de l'abonnement) sont affichées dans les écrans Compte et Abonnement de l'application.</li>
     <li><strong>Exportation :</strong> Exportez les données locales de trajets et de dépenses en format PDF ou CSV à partir des Rapports.</li>
-    <li><strong>Suppression :</strong> Supprimez votre compte dans l'application pour supprimer vos données dans le nuage et tout ce que DryveLyve conserve sur votre téléphone. Les sauvegardes et les rapports exportés que vous avez enregistrés en dehors de l'application ne sont pas supprimés. La suppression en ligne supprime seulement les données dans le nuage; désinstallez l'application pour supprimer les données de votre téléphone.</li>
-    <li><strong>Retrait du consentement :</strong> Supprimez votre compte en tout temps pour retirer votre consentement et mettre fin à tout traitement de votre adresse courriel. La déconnexion empêche ce téléphone de communiquer avec les services infonuagiques de DryveLyve.</li>
+    <li><strong>Suppression :</strong> Supprimez votre compte dans l'application pour supprimer vos données dans le nuage, sauf les éléments énumérés à la section Suppression du compte, et tout ce que DryveLyve conserve sur votre téléphone. Les sauvegardes et les rapports exportés que vous avez enregistrés en dehors de l'application ne sont pas supprimés. La suppression en ligne supprime seulement les données dans le nuage; désinstallez l'application pour supprimer les données de votre téléphone.</li>
+    <li><strong>Retrait du consentement :</strong> Supprimez votre compte en tout temps pour retirer votre consentement. Si vous avez utilisé un essai gratuit, son dossier brouillé est conservé jusqu'à son expiration. La déconnexion empêche ce téléphone de communiquer avec les services infonuagiques de DryveLyve, sauf pour le décompte des trajets gratuits (section 3).</li>
 </ul>
 
 <h2>Conformité aux lois</h2>
@@ -336,7 +340,7 @@
 <h3>CCPA (utilisateurs de la Californie)</h3>
 <ul>
     <li><strong>Aucune vente de données :</strong> DryveLyve ne vend, ne loue ni ne communique vos renseignements personnels</li>
-    <li><strong>Renseignements recueillis :</strong> Adresse courriel, état de l'abonnement, une clé de restauration et un identifiant d'installation Firebase pour chaque téléphone connecté (données de compte), ainsi que les données de diagnostic de la numérisation des reçus transmises à Google par ML Kit (section 6) et les coordonnées GPS de vos trajets seulement si vous activez les adresses civiques (section 8). Toutes les autres données de trajet et toutes les données financières restent sur votre appareil.</li>
+    <li><strong>Renseignements recueillis :</strong> Adresse courriel, état de l'abonnement, une clé de restauration, un identifiant d'installation Firebase pour chaque téléphone connecté et les codes brouillés décrits à la section 3 (données de compte), ainsi que les données de diagnostic de la numérisation des reçus transmises à Google par ML Kit (section 6) et les coordonnées GPS de vos trajets seulement si vous activez les adresses civiques (section 8). Toutes les autres données de trajet et toutes les données financières restent sur votre appareil.</li>
     <li><strong>Droit de savoir / de suppression :</strong> Utilisez la fonction de suppression dans l'application ou en ligne</li>
 </ul>
 
@@ -344,7 +348,7 @@
 <p>DryveLyve se conforme à la Loi sur la protection des renseignements personnels et les documents électroniques du Canada :</p>
 <ul>
     <li><strong>Consentement :</strong> Donné lorsque vous acceptez la présente politique pendant la configuration et par l'octroi des autorisations de l'appareil</li>
-    <li><strong>Limitation de l'utilisation :</strong> L'adresse courriel est utilisée uniquement pour la gestion du compte</li>
+    <li><strong>Limitation de l'utilisation :</strong> L'adresse courriel est utilisée uniquement pour la gestion du compte et pour limiter les essais gratuits à un par personne</li>
     <li><strong>Limitation de la collecte :</strong> Seules les données strictement nécessaires aux fins indiquées sont recueillies</li>
     <li><strong>Aucune communication :</strong> Les renseignements personnels ne sont jamais communiqués à des tiers autres que Google (agissant à titre de sous-traitant)</li>
     <li><strong>Exactitude :</strong> Vous pouvez mettre à jour votre compte en le supprimant et en le recréant</li>
@@ -360,7 +364,7 @@
     <li><strong>Consentement :</strong> Requis pendant la configuration; peut être retiré en tout temps par la suppression du compte ou, si vous n'avez pas de compte, par la désinstallation de l'Application</li>
     <li><strong>Portabilité des données :</strong> Les données de trajet peuvent être exportées au moyen de la fonction d'exportation de l'application</li>
     <li><strong>Droit à l'effacement :</strong> Suppression du compte dans l'application ou en ligne</li>
-    <li><strong>Aucun profilage :</strong> Aucun profilage ni aucune décision fondée sur un traitement automatisé</li>
+    <li><strong>Aucun profilage :</strong> Aucun profilage. L'offre d'un essai gratuit est déterminée automatiquement; écrivez-nous pour demander une révision par une personne</li>
     <li><strong>Responsable de la protection des renseignements personnels :</strong> <a href="mailto:dryvelyve.supp0rt@gmail.com">dryvelyve.supp0rt@gmail.com</a></li>
 </ul>
 
@@ -394,6 +398,7 @@
     <li>La conservation de l'état de votre abonnement et de votre dossier d'achat Google Play dans Cloud Firestore</li>
     <li>La création d'une clé de restauration permettant de vous connecter automatiquement sur un nouveau téléphone</li>
     <li>La conservation d'un identifiant d'installation Firebase pour chaque téléphone sur lequel vous êtes connecté, afin de pouvoir lui indiquer que votre abonnement a changé</li>
+    <li>La conservation des codes brouillés qui limitent les essais gratuits à un par personne et tiennent le décompte des trajets gratuits, comme il est décrit à la section 3</li>
     <li>La transmission à Google, par ML Kit, de données de diagnostic de la numérisation des reçus, comme il est décrit à la section 6</li>
     <li>Si vous activez les adresses civiques, la transmission des coordonnées GPS de vos trajets au service d'adresses intégré à votre téléphone (fourni par Google sur la plupart des téléphones Android), comme il est décrit à la section 8</li>
     <li>L'envoi facultatif, par courriel, de rapports de plantage ou de commentaires lorsque vous choisissez de le faire</li>
@@ -404,7 +409,7 @@
 <p>DryveLyve a été conçue en faisant de la protection de la vie privée un principe fondamental :</p>
 <ul>
     <li>Les données de trajet, l'historique de localisation et les données financières personnelles restent sur votre appareil</li>
-    <li>Seules les données de compte et d'abonnement (adresse courriel, état de l'abonnement, une clé de restauration et un identifiant d'installation Firebase pour chaque téléphone connecté), les données de diagnostic du numériseur de ML Kit et (si vous les activez) les coordonnées GPS de vos trajets, pour les adresses civiques, quittent l'appareil</li>
+    <li>Seules les données de compte et d'abonnement (adresse courriel, état de l'abonnement, une clé de restauration, un identifiant d'installation Firebase pour chaque téléphone connecté et les codes brouillés décrits à la section 3), les données de diagnostic du numériseur de ML Kit et (si vous les activez) les coordonnées GPS de vos trajets, pour les adresses civiques, quittent l'appareil</li>
     <li>Aucun outil d'analyse, aucune publicité, aucun suivi du comportement</li>
     <li>Pleine maîtrise de vos données de trajet</li>
     <li>Suppression du compte possible en tout temps, dans l'application et en ligne</li>
