@@ -82,7 +82,7 @@
 <h1>DryveLyve Privacy Policy</h1>
 <div class="meta">
     <strong>Effective Date:</strong> May 24, 2026<br>
-    <strong>Last Updated:</strong> December 25, 2026
+    <strong>Last Updated:</strong> December 26, 2026
 </div>
 <p class="meta"><a href="privacy-fr.html" lang="fr-CA" hreflang="fr-CA">Version française</a></p>
 
@@ -91,7 +91,7 @@
 
 <div class="intro-callout">
     <p><strong>Local-First for Your Content:</strong> All trip data, location history, expense records, vehicle records, receipt photos, and reports are stored only on your device and never leave it, except the GPS coordinates of your trips, sent for street addresses if you turn that option on (section 8).</p>
-    <p><strong>Cloud Services for Your Account:</strong> Starting with version 10, DryveLyve uses Google's Firebase services to manage your account and verify subscription eligibility. What is stored in the cloud is limited to your account and subscription: your email address, your subscription status with its Google Play purchase record, a restore key used to sign you back in on a new phone, a count of your account's recent requests, used to prevent abuse, and a Firebase installation ID for each phone you are signed in on, used only to tell that phone when your subscription changes. Your trip data, expenses, receipts, and earnings are never stored in the cloud.</p>
+    <p><strong>Cloud Services for Your Account:</strong> Starting with version 10, DryveLyve uses Google's Firebase services to manage your account and verify subscription eligibility. What is stored in the cloud is limited to your account and subscription: your email address, your subscription status with its Google Play purchase record, a restore key used to sign you back in on a new phone, a count of your account's recent requests, used to prevent abuse, a Firebase installation ID for each phone you are signed in on, used only to tell that phone when your subscription changes, and scrambled codes used to limit free trials to one per person and to keep the free trip count (section 3). Your trip data, expenses, receipts, and earnings are never stored in the cloud.</p>
 </div>
 
 <h2>What We Collect</h2>
@@ -106,7 +106,7 @@
     <li>Receipt photos</li>
     <li>Earnings, platform performance, and custom categories</li>
 </ul>
-<p>Once you allow the permissions trips need, GPS coordinates and motion data are processed on your device to detect when trips start and end, and background location polling runs at a reduced interval between trips to conserve battery. Without them, no location is collected for trips. Without a subscription, location also stops when your free trips for the month are used up and any trip in progress has ended, and starts again on the 1st. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8). The app also keeps, in its private settings on your device, the number of free trips used each month and the start times of trips already counted; these are never sent to DryveLyve.</p>
+<p>Once you allow the permissions trips need, GPS coordinates and motion data are processed on your device to detect when trips start and end, and background location polling runs at a reduced interval between trips to conserve battery. Without them, no location is collected for trips. Without a subscription, location also stops when your free trips for the month are used up and any trip in progress has ended, and starts again on the 1st. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8). The app also keeps, in its private settings on your device, the number of free trips used each month and the start times of trips already counted; the start times are never sent to DryveLyve, and the number is sent only as described in section 3.</p>
 
 <h3>2. Account Data (Stored on Firebase Authentication)</h3>
 <ul>
@@ -115,7 +115,7 @@
     <li>Firebase User ID (assigned by Google)</li>
     <li>Email verification status</li>
 </ul>
-<p>This data is used solely to identify you when you sign in, send a verification email, allow password reset, and link your account to your subscription. Google's servers also record the IP address used for sign-in and server requests, for security and abuse prevention.</p>
+<p>This data is used to identify you when you sign in, send a verification email, allow password reset, link your account to your subscription, and limit free trials to one per person. Google's servers also record the IP address used for sign-in and server requests, for security and abuse prevention.</p>
 
 <h3>3. Subscription Records (Stored on Cloud Firestore)</h3>
 <ul>
@@ -127,6 +127,8 @@
     <li>A count of your account's recent requests to DryveLyve's server, used to prevent abuse. It is deleted with your account</li>
 </ul>
 <p>These records let DryveLyve confirm your subscription with Google Play and stop one purchase being claimed by more than one account. They contain no payment details.</p>
+<p><strong>Free trial check:</strong> When you open the Subscribe screen signed in, the app sends a scrambled code of your phone's Android ID to our server to check whether a free trial was already used. If you start one, we keep a scrambled code of your email and one of your phone ID for 3 years, even after you delete your account. They are stored separately and used only to prevent repeat free trials. If you think a decision is wrong, write to us and a person will review it.</p>
+<p><strong>Free trip count:</strong> Without a subscription, the app sends the same kind of phone code and the number of free trips used this month, so reinstalling doesn't reset the count. No trips, locations or names are sent. This record is deleted within 2 months.</p>
 <p>When your subscription ends or becomes active again, DryveLyve's Cloud Functions use the installation ID to send your phone a short message through Firebase Cloud Messaging. It says only that your subscription changed, so the app can switch between unlimited trips and the free monthly trips right away. A phone's ID is removed when you sign out on it or delete your account.</p>
 
 <h3>4. Restore Keys (Stored on Cloud Firestore)</h3>
@@ -167,7 +169,7 @@
 <h2>What We Do NOT Collect</h2>
 <ul>
     <li><strong>GPS coordinates or trip data is never sent off your device,</strong> except GPS coordinates for optional street addresses (section 8).</li>
-    <li>No names, phone numbers, addresses, or other identifying information beyond your email.</li>
+    <li>No names, phone numbers, addresses, or other identifying information beyond your email and the scrambled phone code described in section 3.</li>
     <li>No expense amounts, earnings, or financial transactions are transmitted externally.</li>
     <li>No analytics or automatic crash-reporting tools (Google Analytics, Firebase Analytics, Crashlytics, etc.). The only diagnostic data that leaves your device is ML Kit's, described in section 6.</li>
     <li>No advertising networks or tracking pixels.</li>
@@ -179,13 +181,13 @@
 <p>DryveLyve uses the following Google services:</p>
 <ul>
     <li><strong>Firebase Authentication</strong> — account creation, sign-in, password reset, email verification</li>
-    <li><strong>Cloud Firestore</strong> — subscription records, restore keys, and phone installation IDs</li>
+    <li><strong>Cloud Firestore</strong> — subscription records, restore keys, phone installation IDs, free trial records, and free trip counts</li>
     <li><strong>Firebase Cloud Messaging</strong> — tells your phone when your subscription changes</li>
     <li><strong>Firebase App Check (Play Integrity provider)</strong> — fraud prevention</li>
     <li><strong>Google Play Integrity API</strong> — app installation verification</li>
     <li><strong>Google Play Billing</strong> — subscription processing and verification</li>
     <li><strong>Google Play Services (Location and Activity Recognition)</strong> — runs on-device; no trip data transmitted</li>
-    <li><strong>Cloud Functions</strong> — verifies purchases with Google Play, checks restore keys, and sends subscription change messages</li>
+    <li><strong>Cloud Functions</strong> — verifies purchases with Google Play, checks restore keys and free trial eligibility, keeps the free trip count, and sends subscription change messages</li>
     <li><strong>Android Credential Manager</strong> — holds the restore key on your device</li>
     <li><strong>Google ML Kit</strong> — reads receipt text and scans documents on your device; sends diagnostic data to Google (section 6)</li>
     <li><strong>Address service built into your phone (provided by Google on most Android phones)</strong> — only if you turn on street addresses; receives the GPS coordinates of your trips and returns street addresses (section 8)</li>
@@ -261,6 +263,7 @@
     <li>Firebase Authentication account data is retained while your account exists</li>
     <li>Subscription records, developer code records, restore keys, and phone installation IDs are retained while your account exists (a phone's ID is removed when you sign out on it)</li>
     <li>A one-way hash of your Google Play purchase token, linked to your account ID, is retained after account deletion so the same purchase cannot be claimed by another account</li>
+    <li>Free trial records are kept for 3 years, and free trip counts for up to 2 months (section 3)</li>
     <li>Your Firebase Authentication account data, subscription record, developer code record, restore keys, and phone installation IDs are permanently deleted when you delete your account through the in-app or online deletion option</li>
     <li>Data is stored in Google's United States data centers</li>
 </ul>
@@ -283,15 +286,16 @@
 </ul>
 <p>Backups and exported reports you saved outside the app are not deleted. They are your files to keep or delete.</p>
 <p>A deletion request made online removes your cloud data but cannot reach your phone. To remove the data on your phone, uninstall the app.</p>
-<p>One item is deliberately kept after deletion. It cannot be turned back into your purchase token, and it is used only to stop the same purchase being claimed by another account:</p>
+<p>These items are deliberately kept after deletion, only to prevent abuse:</p>
 <ul>
     <li>A one-way hash of your Google Play purchase token, linked to your former account ID, so the same purchase cannot be claimed by another account</li>
+    <li>If you used a free trial, a scrambled code of your email and one of your phone ID, kept for 3 years so a free trial can't be used twice</li>
 </ul>
 
 <h2>Subscription and Payment Processing</h2>
 <ul>
     <li><strong>Google Play Billing:</strong> All subscription and payment processing is handled entirely by Google Play Store</li>
-    <li><strong>Free Trial:</strong> Eligible first-time subscribers can get a free trial, managed by Google Play, which shows its length before you confirm. Google Play decides who is eligible.</li>
+    <li><strong>Free Trial:</strong> Eligible first-time subscribers can get a free trial, managed by Google Play, which shows its length before you confirm. Google Play and DryveLyve both check who is eligible. If your email or phone already used one, you can still subscribe at the regular price.</li>
     <li><strong>No Payment Data:</strong> DryveLyve never sees or stores your credit card information, billing address, or payment details</li>
     <li><strong>Verification:</strong> Subscription status is verified periodically with Google Play Billing</li>
 </ul>
@@ -316,8 +320,8 @@
 <ul>
     <li><strong>Access:</strong> Local data is accessible via the app. Cloud-stored data (your email, verification status, and subscription status) is displayed in the app's Account and Subscription screens.</li>
     <li><strong>Export:</strong> Export local trip and expense data as PDF or CSV from Reports.</li>
-    <li><strong>Deletion:</strong> Delete your account in the app to remove your cloud data and everything DryveLyve keeps on your phone. Backups and exported reports you saved outside the app are not deleted. Online deletion removes cloud data only; uninstall to remove the data on your phone.</li>
-    <li><strong>Withdraw Consent:</strong> Delete your account at any time to withdraw consent and stop all processing of your email. Signing out stops this phone from contacting DryveLyve's cloud services.</li>
+    <li><strong>Deletion:</strong> Delete your account in the app to remove your cloud data, except the items listed under Account Deletion, and everything DryveLyve keeps on your phone. Backups and exported reports you saved outside the app are not deleted. Online deletion removes cloud data only; uninstall to remove the data on your phone.</li>
+    <li><strong>Withdraw Consent:</strong> Delete your account at any time to withdraw consent. If you used a free trial, its scrambled record is kept until it expires. Signing out stops this phone from contacting DryveLyve's cloud services, except for the free trip count (section 3).</li>
 </ul>
 
 <h2>Legal Compliance</h2>
@@ -336,7 +340,7 @@
 <h3>CCPA (California Users)</h3>
 <ul>
     <li><strong>No Sale of Data:</strong> DryveLyve does not sell, rent, or share your personal information</li>
-    <li><strong>What We Collect:</strong> Email address, subscription status, a restore key, and a Firebase installation ID for each signed-in phone (account data), plus ML Kit's receipt-scanning diagnostics sent to Google (section 6), and the GPS coordinates of your trips only if you turn on street addresses (section 8). All other trip data and all financial data stay on your device.</li>
+    <li><strong>What We Collect:</strong> Email address, subscription status, a restore key, a Firebase installation ID for each signed-in phone, and the scrambled codes described in section 3 (account data), plus ML Kit's receipt-scanning diagnostics sent to Google (section 6), and the GPS coordinates of your trips only if you turn on street addresses (section 8). All other trip data and all financial data stay on your device.</li>
     <li><strong>Right to Know / Delete:</strong> Use the in-app or online deletion feature</li>
 </ul>
 
@@ -344,7 +348,7 @@
 <p>DryveLyve complies with Canada's Personal Information Protection and Electronic Documents Act:</p>
 <ul>
     <li><strong>Consent:</strong> Granted when you agree to this policy during setup and through device permission grants</li>
-    <li><strong>Purpose Limitation:</strong> Email used solely for account management</li>
+    <li><strong>Purpose Limitation:</strong> Email used only for account management and to limit free trials to one per person</li>
     <li><strong>Limiting Collection:</strong> Only data strictly necessary for the stated purpose is collected</li>
     <li><strong>No Disclosure:</strong> Personal data is never disclosed to third parties beyond Google (acting as processor)</li>
     <li><strong>Accuracy:</strong> You can update your account by deleting and re-creating</li>
@@ -360,7 +364,7 @@
     <li><strong>Consent:</strong> Required during setup; revocable at any time by deleting your account, or by uninstalling the App if you have no account</li>
     <li><strong>Data Portability:</strong> Trip data can be exported via the in-app export feature</li>
     <li><strong>Right to Erasure:</strong> In-app or online account deletion</li>
-    <li><strong>No Profiling:</strong> No automated profiling or decision-making</li>
+    <li><strong>No Profiling:</strong> No profiling. Whether a free trial is offered is decided automatically; write to us to have a person review it</li>
     <li><strong>Privacy Officer:</strong> <a href="mailto:dryvelyve.supp0rt@gmail.com">dryvelyve.supp0rt@gmail.com</a></li>
 </ul>
 
@@ -394,6 +398,7 @@
     <li>Storage of your subscription status and Google Play purchase record in Cloud Firestore</li>
     <li>Creation of a restore key so you can be signed in automatically on a new phone</li>
     <li>Storage of a Firebase installation ID for each phone you are signed in on, so it can be told when your subscription changes</li>
+    <li>Storage of the scrambled codes that limit free trials to one per person and keep the free trip count, as described in section 3</li>
     <li>ML Kit sending receipt-scanning diagnostic data to Google, as described in section 6</li>
     <li>If you turn on street addresses, the GPS coordinates of your trips being sent to the address service built into your phone (provided by Google on most Android phones), as described in section 8</li>
     <li>Optional sharing of crash reports or feedback via email when you choose to do so</li>
@@ -404,7 +409,7 @@
 <p>DryveLyve was designed with privacy as a core principle:</p>
 <ul>
     <li>Trip data, location history, and personal financial data remain on your device</li>
-    <li>Only account and subscription identifiers (email, subscription status, a restore key, and a Firebase installation ID for each signed-in phone), ML Kit's scanner diagnostics, and (if you turn them on) the GPS coordinates of your trips, for street addresses, leave the device</li>
+    <li>Only account and subscription identifiers (email, subscription status, a restore key, a Firebase installation ID for each signed-in phone, and the scrambled codes described in section 3), ML Kit's scanner diagnostics, and (if you turn them on) the GPS coordinates of your trips, for street addresses, leave the device</li>
     <li>No analytics tools, no advertising, no behavioral tracking</li>
     <li>Full data sovereignty over your trip content</li>
     <li>Account deletion available at any time, both in-app and online</li>
