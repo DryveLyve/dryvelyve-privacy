@@ -91,7 +91,7 @@
 
 <div class="intro-callout">
     <p><strong>Local-First for Your Content:</strong> All trip data, location history, expense records, vehicle records, receipt photos, and reports are stored only on your device and never leave it, except the GPS coordinates of your trips, sent for street addresses if you turn that option on (section 8).</p>
-    <p><strong>Cloud Services for Your Account:</strong> Starting with version 10, DryveLyve uses Google's Firebase services to manage your account and verify subscription eligibility. What is stored in the cloud is limited to your account and subscription: your email address, your subscription status with its Google Play purchase record, a restore key used to sign you back in on a new phone, a count of your account's recent requests, used to prevent abuse, a Firebase installation ID for each phone you are signed in on, used only to tell that phone when your subscription changes, and scrambled codes used to limit free trials to one per person and to keep the free trip count (section 3). Your trip data, expenses, receipts, and earnings are never stored in the cloud.</p>
+    <p><strong>Cloud Services for Your Account:</strong> Starting with version 10, DryveLyve uses Google's Firebase services to manage your account and verify subscription eligibility. What is stored in the cloud is limited to your account and subscription: your email address, your subscription status with its Google Play purchase record, a restore key used to sign you back in on a new phone, a count of your account's recent requests, used to prevent abuse, a Firebase installation ID for each phone you are signed in on, used only to tell that phone when your subscription changes or your account moves to another phone, a record of the one phone your account is used on, and scrambled codes used to limit free trials to one per person and to keep the free trip count (section 3). Your trip data, expenses, receipts, and earnings are never stored in the cloud.</p>
 </div>
 
 <h2>What We Collect</h2>
@@ -124,12 +124,13 @@
     <li>A one-way hash of that purchase token, linked to your account ID</li>
     <li>If you redeem a developer code: the code and when its free access ends</li>
     <li>A Firebase installation ID for each phone you are signed in on, and when it was last saved</li>
+    <li>A record of the one phone your account is used on: a random code made when the app is installed (not a phone ID), when your account changed phones, and whether you signed out on it. It keeps a subscription on one phone at a time</li>
     <li>A count of your account's recent requests to DryveLyve's server, used to prevent abuse. It is deleted with your account</li>
 </ul>
 <p>These records let DryveLyve confirm your subscription with Google Play and stop one purchase being claimed by more than one account. They contain no payment details.</p>
 <p><strong>Free trial check:</strong> When you open the Subscribe screen signed in, the app sends a scrambled code of your phone's Android ID to our server to check whether a free trial was already used. If you start one, we keep a scrambled code of your email and one of your phone ID for 3 years, even after you delete your account. They are stored separately and used only to prevent repeat free trials. If you think a decision is wrong, write to us and a person will review it.</p>
 <p><strong>Free trip count:</strong> Without a subscription, the app sends the same kind of phone code and the number of free trips used this month, so reinstalling doesn't reset the count. No trips, locations or names are sent. This record is deleted within 2 months.</p>
-<p>When your subscription ends or becomes active again, DryveLyve's Cloud Functions use the installation ID to send your phone a short message through Firebase Cloud Messaging. It says only that your subscription changed, so the app can switch between unlimited trips and the free monthly trips right away. A phone's ID is removed when you sign out on it or delete your account.</p>
+<p>When your subscription ends or becomes active again, or your account moves to another phone, DryveLyve's Cloud Functions use the installation ID to send your phone a short message through Firebase Cloud Messaging. It says only that your access changed, so the app can switch between unlimited trips and the free monthly trips right away. A phone's ID is removed when you sign out on it or delete your account.</p>
 
 <h3>4. Restore Keys (Stored on Cloud Firestore)</h3>
 <ul>
@@ -181,7 +182,7 @@
 <p>DryveLyve uses the following Google services:</p>
 <ul>
     <li><strong>Firebase Authentication</strong> — account creation, sign-in, password reset, email verification</li>
-    <li><strong>Cloud Firestore</strong> — subscription records, restore keys, phone installation IDs, free trial records, and free trip counts</li>
+    <li><strong>Cloud Firestore</strong> — subscription records, restore keys, phone installation IDs, the phone in use, free trial records, and free trip counts</li>
     <li><strong>Firebase Cloud Messaging</strong> — tells your phone when your subscription changes</li>
     <li><strong>Firebase App Check (Play Integrity provider)</strong> — fraud prevention</li>
     <li><strong>Google Play Integrity API</strong> — app installation verification</li>
@@ -261,10 +262,10 @@
 <h3>Cloud Storage (Google)</h3>
 <ul>
     <li>Firebase Authentication account data is retained while your account exists</li>
-    <li>Subscription records, developer code records, restore keys, and phone installation IDs are retained while your account exists (a phone's ID is removed when you sign out on it)</li>
+    <li>Subscription records, developer code records, restore keys, phone installation IDs, and the record of the phone in use are retained while your account exists (a phone's ID is removed when you sign out on it)</li>
     <li>A one-way hash of your Google Play purchase token, linked to your account ID, is retained after account deletion so the same purchase cannot be claimed by another account</li>
     <li>Free trial records are kept for 3 years, and free trip counts for up to 2 months (section 3)</li>
-    <li>Your Firebase Authentication account data, subscription record, developer code record, restore keys, and phone installation IDs are permanently deleted when you delete your account through the in-app or online deletion option</li>
+    <li>Your Firebase Authentication account data, subscription record, developer code record, restore keys, phone installation IDs, and the record of the phone in use are permanently deleted when you delete your account through the in-app or online deletion option</li>
     <li>Data is stored in Google's United States data centers</li>
 </ul>
 <p><strong>No DryveLyve Servers:</strong> DryveLyve does not operate its own servers. All cloud-stored data is held by Google Cloud / Firebase.</p>
@@ -282,6 +283,7 @@
     <li>Your subscription record and any developer code record on Cloud Firestore</li>
     <li>Every restore key for your account, on this device and in the cloud</li>
     <li>The installation ID saved for each of your phones</li>
+    <li>The record of the phone your account is used on</li>
     <li>Everything DryveLyve stores on this phone: all trips, expenses, vehicles, receipt and delivery photos, and settings. DryveLyve closes when it finishes.</li>
 </ul>
 <p>Backups and exported reports you saved outside the app are not deleted. They are your files to keep or delete.</p>
@@ -340,7 +342,7 @@
 <h3>CCPA (California Users)</h3>
 <ul>
     <li><strong>No Sale of Data:</strong> DryveLyve does not sell, rent, or share your personal information</li>
-    <li><strong>What We Collect:</strong> Email address, subscription status, a restore key, a Firebase installation ID for each signed-in phone, and the scrambled codes described in section 3 (account data), plus ML Kit's receipt-scanning diagnostics sent to Google (section 6), and the GPS coordinates of your trips only if you turn on street addresses (section 8). All other trip data and all financial data stay on your device.</li>
+    <li><strong>What We Collect:</strong> Email address, subscription status, a restore key, a Firebase installation ID for each signed-in phone, the record of the phone in use, and the scrambled codes described in section 3 (account data), plus ML Kit's receipt-scanning diagnostics sent to Google (section 6), and the GPS coordinates of your trips only if you turn on street addresses (section 8). All other trip data and all financial data stay on your device.</li>
     <li><strong>Right to Know / Delete:</strong> Use the in-app or online deletion feature</li>
 </ul>
 
@@ -398,6 +400,7 @@
     <li>Storage of your subscription status and Google Play purchase record in Cloud Firestore</li>
     <li>Creation of a restore key so you can be signed in automatically on a new phone</li>
     <li>Storage of a Firebase installation ID for each phone you are signed in on, so it can be told when your subscription changes</li>
+    <li>Storage of a record of the one phone your account is used on, as described in section 3</li>
     <li>Storage of the scrambled codes that limit free trials to one per person and keep the free trip count, as described in section 3</li>
     <li>ML Kit sending receipt-scanning diagnostic data to Google, as described in section 6</li>
     <li>If you turn on street addresses, the GPS coordinates of your trips being sent to the address service built into your phone (provided by Google on most Android phones), as described in section 8</li>
@@ -409,7 +412,7 @@
 <p>DryveLyve was designed with privacy as a core principle:</p>
 <ul>
     <li>Trip data, location history, and personal financial data remain on your device</li>
-    <li>Only account and subscription identifiers (email, subscription status, a restore key, a Firebase installation ID for each signed-in phone, and the scrambled codes described in section 3), ML Kit's scanner diagnostics, and (if you turn them on) the GPS coordinates of your trips, for street addresses, leave the device</li>
+    <li>Only account and subscription identifiers (email, subscription status, a restore key, a Firebase installation ID for each signed-in phone, the record of the phone in use, and the scrambled codes described in section 3), ML Kit's scanner diagnostics, and (if you turn them on) the GPS coordinates of your trips, for street addresses, leave the device</li>
     <li>No analytics tools, no advertising, no behavioral tracking</li>
     <li>Full data sovereignty over your trip content</li>
     <li>Account deletion available at any time, both in-app and online</li>
