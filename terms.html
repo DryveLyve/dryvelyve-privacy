@@ -83,7 +83,7 @@
 <h1>DryveLyve Terms of Service</h1>
 <div class="meta">
     <strong>Effective Date:</strong> May 24, 2026<br>
-    <strong>Last Updated:</strong> December 25, 2026
+    <strong>Last Updated:</strong> December 26, 2026
 </div>
 <p><a href="terms-fr.html" lang="fr-CA">Version française</a></p>
 
@@ -91,7 +91,7 @@
 <p>By downloading, installing, or using the DryveLyve mobile application ("App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the App.</p>
 
 <h2>Description of Service</h2>
-<p>DryveLyve is a mobile application that helps gig drivers and self-employed users track vehicle mileage, calculate trip distances, manage vehicle expenses, capture receipt images, and generate reports for tax and business purposes. The App stores trip and expense data locally on your device. Cloud services (Firebase Authentication, Cloud Firestore, Cloud Functions, and Firebase Cloud Messaging) are used for account management, subscription verification, restore keys, and subscription change messages. The App is available in the United States and Canada. You can save 20 free trips per calendar month. Unlimited trips require a subscription, and eligible first-time subscribers can get a free trial; all other features are free.</p>
+<p>DryveLyve is a mobile application that helps gig drivers and self-employed users track vehicle mileage, calculate trip distances, manage vehicle expenses, capture receipt images, and generate reports for tax and business purposes. The App stores trip and expense data locally on your device. Cloud services (Firebase Authentication, Cloud Firestore, Cloud Functions, and Firebase Cloud Messaging) are used for account management, subscription verification, restore keys, subscription change messages, free trial checks, and the free trip count. The App is available in the United States and Canada. You can save 20 free trips per calendar month. Unlimited trips require a subscription, and eligible first-time subscribers can get a free trial; all other features are free.</p>
 
 <h2>Eligibility</h2>
 <p>You must be at least 18 years old to use and subscribe to the App. By using the App, you represent that you meet this requirement.</p>
@@ -123,18 +123,18 @@
     <li>In the App: Account screen → Delete Account</li>
     <li>Online: <a href="https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html">https://dryvelyve.github.io/dryvelyve-privacy/delete-account.html</a></li>
 </ul>
-<p>Account deletion removes your Firebase Authentication account, your subscription record, and your restore keys. Deleting in the App also erases everything the App stores on your device; backups you saved to a folder of your choice are kept. A deletion request made online removes cloud data only; uninstall the App to remove data on your device. A one-way hash of your Google Play purchase token is retained to prevent the same purchase being claimed by another account.</p>
+<p>Account deletion removes your Firebase Authentication account, your subscription record, and your restore keys. Deleting in the App also erases everything the App stores on your device; backups you saved to a folder of your choice are kept. A deletion request made online removes cloud data only; uninstall the App to remove data on your device. Both ways also remove your developer or tester code record, phone installation IDs and recent request counts. A one-way hash of your Google Play purchase token, linked to your former account ID, is retained to prevent the same purchase being claimed by another account. If you used a free trial, a scrambled code of your email and one of your phone ID are kept for 3 years so a free trial can't be used twice.</p>
 <p><strong>Deleting your account in the App also cancels your Google Play subscription.</strong> You lose any paid time you have left, and it isn't refunded unless the law requires it. If you ask us by email to delete your account, cancel your subscription in the Play Store first, or you will keep being charged.</p>
 
 <h2>Subscription Terms</h2>
 
 <h3>Free Monthly Trips</h3>
-<p>Without a subscription, you can save 20 trips per calendar month. Each saved trip counts, including each part of a split trip, in the month it started. Discarded trips don't count, and deleting a saved trip doesn't give it back. The count resets on the 1st. At the limit, new trips aren't recorded until the 1st or until you subscribe. We may change or end this allowance with notice. You may not reset or bypass the count.</p>
+<p>Without a subscription, you can save 20 trips per calendar month. Each saved trip counts, including each part of a split trip, in the month it started. Discarded trips don't count, and deleting a saved trip doesn't give it back. The count resets on the 1st. At the limit, new trips aren't recorded until the 1st or until you subscribe. We may change or end this allowance with notice. The count is kept per phone, so reinstalling the App doesn't reset it. You may not reset or bypass the count.</p>
 
 <h3>Free Trial</h3>
 <ul>
-    <li><strong>Eligibility:</strong> Eligible first-time subscribers (Google accounts that have never had a DryveLyve subscription) can get a free trial managed by Google Play. Google Play shows its length before you confirm.</li>
-    <li><strong>One Trial Per Google Account:</strong> Enforced by Google Play.</li>
+    <li><strong>Eligibility:</strong> A free trial is available only if your Google account has never had a DryveLyve subscription, and your email and phone haven't been used for a free trial. If you aren't eligible, you can still subscribe at the regular price. Google Play shows the trial's length before you confirm.</li>
+    <li><strong>One Free Trial Per Person:</strong> Google Play checks your Google account, and DryveLyve checks your email and phone.</li>
     <li><strong>During the Trial:</strong> Trips are unlimited during the trial.</li>
     <li><strong>Cancellation:</strong> Cancel anytime in Google Play subscriptions to avoid being charged.</li>
 </ul>
@@ -152,8 +152,8 @@
 <ul>
     <li><strong>Renewal:</strong> Subscriptions automatically renew unless canceled.</li>
     <li><strong>Billing Cycle:</strong> You will be charged monthly or annually based on your selected plan.</li>
-    <li><strong>Notification:</strong> Google Play Store notifies you before charging.</li>
-    <li><strong>Acceptance:</strong> Continuing your subscription after price changes constitutes acceptance.</li>
+    <li><strong>Billing Reminders:</strong> Google Play may send reminders, but you're charged at each renewal unless you cancel first.</li>
+    <li><strong>Price Increases:</strong> Google Play notifies you. If your acceptance is required and you don't accept, your subscription ends before the higher price is charged.</li>
 </ul>
 
 <h3>After Trial or Subscription Expires</h3>
