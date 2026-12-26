@@ -87,7 +87,7 @@
 <p class="meta"><a href="./" lang="en" hreflang="en">English version</a></p>
 
 <h2>Introduction</h2>
-<p>DryveLyve est une application de suivi du kilométrage destinée aux chauffeurs de l'économie à la demande. Elle utilise le GPS, les capteurs de mouvement et les services Google Play pour détecter et enregistrer les trajets en voiture — automatiquement, ou à partir du moment où vous touchez DÉPART — à des fins fiscales et de suivi des dépenses d'entreprise.</p>
+<p>DryveLyve est une application de suivi du kilométrage destinée aux chauffeurs de l'économie à la demande. Elle utilise le GPS, les capteurs de mouvement et les services Google Play pour détecter et enregistrer automatiquement les trajets en voiture à des fins fiscales et de suivi des dépenses d'entreprise.</p>
 
 <div class="intro-callout">
     <p><strong>Votre contenu reste d'abord sur votre appareil :</strong> Toutes les données de trajet, l'historique de localisation, les dossiers de dépenses, les fiches de véhicule, les photos de reçus et les rapports sont conservés uniquement sur votre appareil et ne le quittent jamais, à l'exception des coordonnées GPS de vos trajets, transmises pour obtenir les adresses civiques si vous activez cette option (section 8).</p>
@@ -106,7 +106,7 @@
     <li>Photos de reçus</li>
     <li>Revenus, rendement par plateforme et catégories personnalisées</li>
 </ul>
-<p>Lorsque la détection automatique des trajets est activée, les coordonnées GPS et les données de mouvement sont traitées sur votre appareil pour détecter le début et la fin des trajets, et entre les trajets, la localisation en arrière-plan est interrogée moins souvent pour économiser la pile. En mode manuel, la localisation est recueillie seulement à partir du moment où vous touchez DÉPART jusqu'à ce que vous enregistriez ou abandonniez le trajet. Lorsque la détection des trajets est désactivée, aucune localisation n'est recueillie. Ces données sont conservées dans une base de données SQLite privée, dans le répertoire privé de l'application. Elles ne sont jamais transmises à DryveLyve ni à un tiers, et ne sont jamais utilisées à des fins publicitaires, de profilage, d'analyse ou à toute autre fin sans lien avec le suivi du kilométrage. La seule exception concerne les adresses civiques facultatives (section 8).</p>
+<p>Lorsque la détection des trajets est activée, les coordonnées GPS et les données de mouvement sont traitées sur votre appareil pour détecter le début et la fin des trajets, et entre les trajets, la localisation en arrière-plan est interrogée moins souvent pour économiser la pile. Lorsque la détection des trajets est désactivée, aucune donnée de localisation n'est recueillie. Sans abonnement, la collecte de la localisation s'arrête aussi lorsque vos trajets gratuits du mois sont épuisés et que tout trajet en cours est terminé, et reprend le 1er si la détection des trajets est toujours activée. Ces données sont conservées dans une base de données SQLite privée, dans le répertoire privé de l'application. Elles ne sont jamais transmises à DryveLyve ni à un tiers, et ne sont jamais utilisées à des fins publicitaires, de profilage, d'analyse ou à toute autre fin sans lien avec le suivi du kilométrage. La seule exception concerne les adresses civiques facultatives (section 8). L'application conserve aussi, dans ses paramètres privés sur votre appareil, le nombre de trajets gratuits utilisés chaque mois et l'heure de début des trajets déjà comptés; ces données ne sont jamais transmises à DryveLyve.</p>
 
 <h3>2. Données de compte (conservées dans Firebase Authentication)</h3>
 <ul>
@@ -127,7 +127,7 @@
     <li>Le nombre de requêtes récentes de votre compte au serveur de DryveLyve, utilisé pour prévenir les abus. Il est supprimé avec votre compte</li>
 </ul>
 <p>Ces dossiers permettent à DryveLyve de confirmer votre abonnement auprès de Google Play et d'empêcher qu'un même achat soit réclamé par plus d'un compte. Ils ne contiennent aucun renseignement de paiement.</p>
-<p>Lorsque votre abonnement prend fin ou redevient actif, les Cloud Functions de DryveLyve utilisent l'identifiant d'installation pour envoyer un court message à votre téléphone au moyen de Firebase Cloud Messaging. Ce message indique seulement que votre abonnement a changé, afin que le suivi des trajets s'arrête ou reprenne immédiatement. L'identifiant d'un téléphone est supprimé lorsque vous vous déconnectez sur ce téléphone ou que vous supprimez votre compte.</p>
+<p>Lorsque votre abonnement prend fin ou redevient actif, les Cloud Functions de DryveLyve utilisent l'identifiant d'installation pour envoyer un court message à votre téléphone au moyen de Firebase Cloud Messaging. Ce message indique seulement que votre abonnement a changé, afin que l'application passe immédiatement des trajets illimités aux trajets mensuels gratuits, ou l'inverse. L'identifiant d'un téléphone est supprimé lorsque vous vous déconnectez sur ce téléphone ou que vous supprimez votre compte.</p>
 
 <h3>4. Clés de restauration (conservées dans Cloud Firestore)</h3>
 <ul>
@@ -199,14 +199,14 @@
 <h3>Autorisations de localisation (demandées lorsque vous activez la détection des trajets)</h3>
 <ul>
     <li><strong>Localisation précise (GPS) :</strong> Enregistre vos trajets : points de départ et d'arrêt et points de passage pour le calcul du kilométrage</li>
-    <li><strong>Localisation en arrière-plan :</strong> Nécessaire seulement pour les trajets automatiques (« Toujours autoriser »)</li>
+    <li><strong>Localisation en arrière-plan :</strong> Nécessaire pour que les trajets démarrent d'eux-mêmes (« Toujours autoriser »)</li>
     <li><strong>Traitement local :</strong> Toutes les données de localisation sont traitées et conservées localement sur votre appareil et ne sont jamais transmises à l'extérieur, à l'exception des coordonnées GPS transmises pour les adresses civiques facultatives (section 8)</li>
 </ul>
 
 <h3>Reconnaissance de l'activité (demandée lorsque vous activez la détection des trajets)</h3>
 <ul>
     <li><strong>Objet :</strong> Détecte si vous êtes immobile, à pied ou au volant</li>
-    <li><strong>Nécessaire pour :</strong> Les deux modes de détection des trajets</li>
+    <li><strong>Nécessaire pour :</strong> La détection des trajets</li>
     <li><strong>Utilisation :</strong> Évite les fausses détections de trajets et améliore la précision; repère aussi les moments où vous vous éloignez à pied de votre véhicule pendant un trajet, afin que les arrêts que vous n'avez pas indiqués puissent être affichés au moment de l'enregistrement</li>
     <li><strong>Sur l'appareil seulement :</strong> Les données d'activité sont traitées sur l'appareil et ne sont jamais transmises</li>
 </ul>
@@ -249,7 +249,7 @@
 <h3>Vos propres sauvegardes (facultatives)</h3>
 <ul>
     <li>Vous pouvez choisir un dossier et activer des sauvegardes automatiques quotidiennes et annuelles, et vous pouvez exporter une sauvegarde manuellement en tout temps</li>
-    <li>Un fichier de sauvegarde contient vos trajets, véhicules, relevés d'odomètre, dépenses, revenus, plateformes et catégories personnalisées, ainsi que vos photos de reçus et de livraison</li>
+    <li>Un fichier de sauvegarde contient vos trajets, véhicules, relevés d'odomètre, dépenses, revenus, plateformes et catégories personnalisées, vos photos de reçus et de livraison, ainsi que le nombre de trajets gratuits utilisés ce mois-ci</li>
     <li>Les fichiers de sauvegarde ne contiennent pas votre adresse courriel, les détails de votre compte ni les renseignements sur votre abonnement</li>
     <li>Les fichiers de sauvegarde sont écrits seulement dans le dossier que vous choisissez et ne sont jamais téléversés vers DryveLyve ni lus par qui que ce soit d'autre. Si vous choisissez un dossier synchronisé avec un service infonuagique, les conditions de ce service s'appliquent à la copie qu'il détient</li>
     <li>Les archives annuelles sont conservées pendant le nombre d'années que vous choisissez dans les Paramètres</li>
