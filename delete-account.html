@@ -120,7 +120,7 @@
 <h1>Delete Your DryveLyve Account</h1>
 <div class="meta">
     <strong>Effective Date:</strong> May 24, 2026<br>
-    <strong>Last Updated:</strong> December 25, 2026
+    <strong>Last Updated:</strong> December 26, 2026
 </div>
 
 <p>This page explains how to request deletion of your DryveLyve account and associated data. DryveLyve is a mileage tracking app for gig drivers, developed by DryveLyve Support based in Spring Hill, Tennessee, United States.</p>
@@ -167,7 +167,9 @@
 <ul>
     <li>Your Firebase Authentication account (email address and hashed password)</li>
     <li>Your subscription record on Cloud Firestore</li>
-    <li>Your developer code record, if you redeemed one</li>
+    <li>Your developer or tester code record, if you redeemed one</li>
+    <li>The installation ID saved for each of your phones</li>
+    <li>The count of your account's recent requests</li>
     <li>Every restore key for your account</li>
 </ul>
 <p>When you delete your account <strong>in the app</strong>, DryveLyve also erases everything it stores on your phone:</p>
@@ -185,18 +187,22 @@
 <ul>
     <li><strong>Your own backup files:</strong> Backups you saved to a folder of your choice stay there. They are your files to keep or delete.</li>
     <li><strong>Data on your phone after an email request:</strong> Uninstall the app to remove it. App backup is turned off, so nothing is restored from a Google backup if you reinstall.</li>
-    <li><strong>Purchase record hash:</strong> A one-way hash of your Google Play purchase token, linked to your former account ID, is kept so the same purchase cannot be claimed by another account. It cannot be reversed to identify you.</li>
+    <li><strong>Purchase record hash:</strong> A one-way hash of your Google Play purchase token, linked to your former account ID, is kept so the same purchase cannot be claimed by another account. It cannot be turned back into your purchase token.</li>
+    <li><strong>Free trial record:</strong> If you used a free trial, a scrambled code of your email and one of your phone ID are kept for 3 years so a free trial can't be used twice.</li>
+    <li><strong>Free trip count:</strong> The number of free trips a phone used this month is kept under a scrambled phone code, with no link to your account, and deleted within 2 months.</li>
     <li><strong>Your Google Play subscription after an email request:</strong> An email request does not cancel it. Cancel it in the Play Store.</li>
 </ul>
 
 <h2>Retention Period</h2>
 <ul>
-    <li><strong>Firebase Authentication account:</strong> Deleted immediately upon request.</li>
-    <li><strong>Subscription record, developer code record, and restore keys:</strong> Deleted immediately upon request.</li>
+    <li><strong>Firebase Authentication account:</strong> Deleted immediately in the app, or within 7 business days by email.</li>
+    <li><strong>Subscription record, code record, restore keys, phone installation IDs, and request counts:</strong> Deleted immediately in the app, or within 7 business days by email.</li>
     <li><strong>Purchase record hash:</strong> Kept for fraud prevention, as described above.</li>
+    <li><strong>Free trial record:</strong> Kept for 3 years, then deleted.</li>
+    <li><strong>Free trip count:</strong> Deleted within 2 months.</li>
     <li><strong>Google's internal backup snapshots:</strong> Up to 30 days, then permanently deleted by Google. DryveLyve does not have access to or control over these backups.</li>
 </ul>
-<p>DryveLyve does not operate its own servers. There is no manual retention of your data outside of Google's Firebase platform.</p>
+<p>DryveLyve does not operate its own servers. The records listed under What Is NOT Deleted are kept on Google's Firebase platform.</p>
 
 <h2>After Deletion</h2>
 <p>After your account is deleted, you may create a new DryveLyve account at any time using:</p>
@@ -204,7 +210,7 @@
     <li>The same email address, or</li>
     <li>A different email address</li>
 </ul>
-<p>Note that Google Play enforces a one-trial-per-Google-account policy independent of DryveLyve. The same Google account cannot start a second free trial regardless of which email address is used to create a new DryveLyve account.</p>
+<p>A new account does not give you a second free trial. Google Play checks your Google account, and DryveLyve checks your email and phone. You can still subscribe at the regular price.</p>
 
 <h2>Questions or Assistance</h2>
 <p>If you have questions about account deletion or need assistance:</p>
