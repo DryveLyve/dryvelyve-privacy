@@ -106,7 +106,7 @@
     <li>Receipt photos</li>
     <li>Earnings, platform performance, and custom categories</li>
 </ul>
-<p>With trip detection on, GPS coordinates and motion data are processed on your device to detect when trips start and end, and background location polling runs at a reduced interval between trips to conserve battery. With trip detection off, no location is collected. Without a subscription, location also stops when your free trips for the month are used up and any trip in progress has ended, and starts again on the 1st if trip detection is still on. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8). The app also keeps, in its private settings on your device, the number of free trips used each month and the start times of trips already counted; these are never sent to DryveLyve.</p>
+<p>Once you allow the permissions trips need, GPS coordinates and motion data are processed on your device to detect when trips start and end, and background location polling runs at a reduced interval between trips to conserve battery. Without them, no location is collected for trips. Without a subscription, location also stops when your free trips for the month are used up and any trip in progress has ended, and starts again on the 1st. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8). The app also keeps, in its private settings on your device, the number of free trips used each month and the start times of trips already counted; these are never sent to DryveLyve.</p>
 
 <h3>2. Account Data (Stored on Firebase Authentication)</h3>
 <ul>
@@ -196,14 +196,14 @@
 <h2>Device Permissions Explained</h2>
 <p>The following permissions are used by the app:</p>
 
-<h3>Location Permissions (Asked When You Turn On Trip Detection)</h3>
+<h3>Location Permissions (Asked During Setup)</h3>
 <ul>
     <li><strong>Precise Location (GPS):</strong> Records your trips: trip start and stop points and waypoints for mileage calculation</li>
     <li><strong>Background Location:</strong> Needed so trips can start on their own ("Allow all the time")</li>
     <li><strong>Local Processing:</strong> All location data is processed and stored locally on your device and is never transmitted externally, except GPS coordinates sent for optional street addresses (section 8)</li>
 </ul>
 
-<h3>Activity Recognition (Asked When You Turn On Trip Detection)</h3>
+<h3>Activity Recognition (Asked During Setup)</h3>
 <ul>
     <li><strong>Purpose:</strong> Detects whether you are stationary, walking, or driving</li>
     <li><strong>Needed for:</strong> Trip detection</li>
