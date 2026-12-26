@@ -87,7 +87,7 @@
 <p class="meta"><a href="privacy-fr.html" lang="fr-CA" hreflang="fr-CA">Version française</a></p>
 
 <h2>Introduction</h2>
-<p>DryveLyve is a mileage tracking app for gig drivers. It uses GPS, motion sensors, and Google Play services to detect and record driving trips — automatically, or from when you tap START — for tax and business expense purposes.</p>
+<p>DryveLyve is a mileage tracking app for gig drivers. It uses GPS, motion sensors, and Google Play services to automatically detect and record driving trips for tax and business expense purposes.</p>
 
 <div class="intro-callout">
     <p><strong>Local-First for Your Content:</strong> All trip data, location history, expense records, vehicle records, receipt photos, and reports are stored only on your device and never leave it, except the GPS coordinates of your trips, sent for street addresses if you turn that option on (section 8).</p>
@@ -106,7 +106,7 @@
     <li>Receipt photos</li>
     <li>Earnings, platform performance, and custom categories</li>
 </ul>
-<p>With Automatic trip detection on, GPS coordinates and motion data are processed on your device to detect when trips start and end, and background location polling runs at a reduced interval between trips to conserve battery. In Manual mode, location is collected only from when you tap START until you save or discard the trip. With trip detection off, no location is collected. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8).</p>
+<p>With trip detection on, GPS coordinates and motion data are processed on your device to detect when trips start and end, and background location polling runs at a reduced interval between trips to conserve battery. With trip detection off, no location is collected. Without a subscription, location also stops when your free trips for the month are used up and any trip in progress has ended, and starts again on the 1st if trip detection is still on. This data is stored in a private SQLite database within your app's private directory. It is never sent to DryveLyve or any third party, and is never used for advertising, profiling, analytics, or any purpose unrelated to mileage tracking. The only exception is optional street addresses (section 8). The app also keeps, in its private settings on your device, the number of free trips used each month and the start times of trips already counted; these are never sent to DryveLyve.</p>
 
 <h3>2. Account Data (Stored on Firebase Authentication)</h3>
 <ul>
@@ -127,7 +127,7 @@
     <li>A count of your account's recent requests to DryveLyve's server, used to prevent abuse. It is deleted with your account</li>
 </ul>
 <p>These records let DryveLyve confirm your subscription with Google Play and stop one purchase being claimed by more than one account. They contain no payment details.</p>
-<p>When your subscription ends or becomes active again, DryveLyve's Cloud Functions use the installation ID to send your phone a short message through Firebase Cloud Messaging. It says only that your subscription changed, so trip tracking turns off or back on right away. A phone's ID is removed when you sign out on it or delete your account.</p>
+<p>When your subscription ends or becomes active again, DryveLyve's Cloud Functions use the installation ID to send your phone a short message through Firebase Cloud Messaging. It says only that your subscription changed, so the app can switch between unlimited trips and the free monthly trips right away. A phone's ID is removed when you sign out on it or delete your account.</p>
 
 <h3>4. Restore Keys (Stored on Cloud Firestore)</h3>
 <ul>
@@ -199,14 +199,14 @@
 <h3>Location Permissions (Asked When You Turn On Trip Detection)</h3>
 <ul>
     <li><strong>Precise Location (GPS):</strong> Records your trips: trip start and stop points and waypoints for mileage calculation</li>
-    <li><strong>Background Location:</strong> Needed only for Automatic trips ("Allow all the time")</li>
+    <li><strong>Background Location:</strong> Needed so trips can start on their own ("Allow all the time")</li>
     <li><strong>Local Processing:</strong> All location data is processed and stored locally on your device and is never transmitted externally, except GPS coordinates sent for optional street addresses (section 8)</li>
 </ul>
 
 <h3>Activity Recognition (Asked When You Turn On Trip Detection)</h3>
 <ul>
     <li><strong>Purpose:</strong> Detects whether you are stationary, walking, or driving</li>
-    <li><strong>Needed for:</strong> Either trip detection mode</li>
+    <li><strong>Needed for:</strong> Trip detection</li>
     <li><strong>Usage:</strong> Prevents false trip detection and improves accuracy, and notices when you walk away from your vehicle during a trip so stops you did not mark can be listed when you save</li>
     <li><strong>Local Only:</strong> Activity data is processed on-device and never transmitted</li>
 </ul>
@@ -249,7 +249,7 @@
 <h3>Your Own Backups (Optional)</h3>
 <ul>
     <li>You can choose a folder and turn on automatic daily and yearly backups, and you can export a backup manually at any time</li>
-    <li>A backup file contains your trips, vehicles, odometer records, expenses, earnings, custom platforms and categories, and your receipt and delivery photos</li>
+    <li>A backup file contains your trips, vehicles, odometer records, expenses, earnings, custom platforms and categories, your receipt and delivery photos, and the number of free trips used this month</li>
     <li>Backup files do not contain your email address, account details, or subscription information</li>
     <li>Backup files are written only to the folder you choose and are never uploaded to DryveLyve or read by anyone else. If you pick a folder that syncs to a cloud service, that service's terms apply to the copy it holds</li>
     <li>Yearly archive backups are kept for the number of years you select in Settings</li>
